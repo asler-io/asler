@@ -127,9 +127,9 @@
         <p class="ts-tpl-panel__sub">{gettext("projects.templates.sub")}</p>
         <div id="templates-panel" class="ts-tpl">
           <div :for={tpl <- @templates} class="ts-tpl__row" id={"template-#{tpl.id}"}>
-            <% kind = TypsterWeb.FileTree.file_chip_kind(tpl.name) %>
+            <% kind = AslerWeb.FileTree.file_chip_kind(tpl.name) %>
             <span class={["ts-filechip", "ts-filechip--#{kind}"]}>
-              {TypsterWeb.FileTree.chip_glyph(kind)}
+              {AslerWeb.FileTree.chip_glyph(kind)}
             </span>
             <span class="ts-tpl__name truncate">{tpl.name}</span>
             <button

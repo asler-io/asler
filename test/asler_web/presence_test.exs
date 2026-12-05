@@ -1,10 +1,10 @@
-defmodule TypsterWeb.PresenceTest do
+defmodule AslerWeb.PresenceTest do
   # async: false — Presence is a shared, app-started process so tracked entries
   # from concurrent tests could otherwise leak across topics.
   use ExUnit.Case, async: false
 
-  alias Typster.Accounts.User
-  alias TypsterWeb.Presence
+  alias Asler.Accounts.User
+  alias AslerWeb.Presence
 
   setup do
     # A unique project id per test keeps topics isolated from each other.
@@ -63,7 +63,7 @@ defmodule TypsterWeb.PresenceTest do
   end
 
   test "list_collaborators returns derived name, initials and color", %{project_id: project_id} do
-    ada = user("ada.lovelace@typster.app")
+    ada = user("ada.lovelace@asler.app")
     track_in_process(project_id, ada)
 
     assert [%{user_id: user_id, name: "Ada.lovelace", initials: "AL", color: color}] =
@@ -74,15 +74,15 @@ defmodule TypsterWeb.PresenceTest do
   end
 
   test "single local-part yields a single initial", %{project_id: project_id} do
-    grace = user("grace@typster.app")
+    grace = user("grace@asler.app")
     track_in_process(project_id, grace)
 
     assert [%{name: "Grace", initials: "G"}] = Presence.list_collaborators(project_id)
   end
 
   test "list_collaborators sorts by name and excludes a user", %{project_id: project_id} do
-    ada = user("ada@typster.app")
-    bob = user("bob@typster.app")
+    ada = user("ada@asler.app")
+    bob = user("bob@asler.app")
     track_in_process(project_id, ada)
     track_in_process(project_id, bob)
 
@@ -94,7 +94,7 @@ defmodule TypsterWeb.PresenceTest do
   end
 
   test "color is stable for the same user id across calls", %{project_id: project_id} do
-    ada = user("ada@typster.app")
+    ada = user("ada@asler.app")
     track_in_process(project_id, ada)
 
     [%{color: first}] = Presence.list_collaborators(project_id)

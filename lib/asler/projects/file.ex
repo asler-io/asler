@@ -1,4 +1,4 @@
-defmodule Typster.Projects.File do
+defmodule Asler.Projects.File do
   @moduledoc "Schema for project files, including parent-child file relationships"
   use Ecto.Schema
   import Ecto.Changeset
@@ -10,10 +10,10 @@ defmodule Typster.Projects.File do
     field :path, :string
     field :content, :string
     field :pinned, :boolean, default: false
-    belongs_to :project, Typster.Projects.Project
-    belongs_to :parent, Typster.Projects.File
-    has_many :children, Typster.Projects.File, foreign_key: :parent_id
-    has_many :revisions, Typster.Projects.FileRevision
+    belongs_to :project, Asler.Projects.Project
+    belongs_to :parent, Asler.Projects.File
+    has_many :children, Asler.Projects.File, foreign_key: :parent_id
+    has_many :revisions, Asler.Projects.FileRevision
     timestamps(type: :utc_datetime)
   end
 
@@ -62,7 +62,7 @@ defmodule Typster.Projects.File do
       import Ecto.Query, only: [from: 2]
 
       same_project? =
-        Typster.Repo.exists?(
+        Asler.Repo.exists?(
           from f in __MODULE__, where: f.id == ^parent_id and f.project_id == ^project_id
         )
 

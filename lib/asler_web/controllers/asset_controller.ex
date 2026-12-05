@@ -1,4 +1,4 @@
-defmodule TypsterWeb.AssetController do
+defmodule AslerWeb.AssetController do
   @moduledoc """
   Serves asset bytes through the app's own origin.
 
@@ -13,10 +13,10 @@ defmodule TypsterWeb.AssetController do
   * `shared/2` — `/p/:slug/assets/:id?key=…`, public: the share-link token
     authorizes, and only fonts are exposed this way.
   """
-  use TypsterWeb, :controller
+  use AslerWeb, :controller
 
-  alias Typster.Assets
-  alias Typster.Sharing
+  alias Asler.Assets
+  alias Asler.Sharing
 
   def show(conn, %{"project_id" => project_id, "id" => id}) do
     with {:ok, _} <- Ecto.UUID.cast(id),

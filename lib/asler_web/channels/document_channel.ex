@@ -1,4 +1,4 @@
-defmodule TypsterWeb.DocumentChannel do
+defmodule AslerWeb.DocumentChannel do
   @moduledoc """
   Yjs sync channel for collaborative file editing (`doc:<file_id>`).
 
@@ -9,14 +9,14 @@ defmodule TypsterWeb.DocumentChannel do
   """
   use Phoenix.Channel
 
-  alias Typster.Accounts.Scope
-  alias Typster.Files
+  alias Asler.Accounts.Scope
+  alias Asler.Files
   alias Yex.Sync.SharedDoc
 
   @impl true
   def join("doc:" <> file_id, _params, socket) do
     if can_edit?(socket.assigns[:user], file_id) do
-      {:ok, pid} = Typster.Collab.get_or_start_doc(file_id)
+      {:ok, pid} = Asler.Collab.get_or_start_doc(file_id)
       SharedDoc.observe(pid)
       ref = Process.monitor(pid)
       {:ok, assign(socket, doc_pid: pid, doc_ref: ref)}

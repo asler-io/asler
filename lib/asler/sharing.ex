@@ -1,4 +1,4 @@
-defmodule Typster.Sharing do
+defmodule Asler.Sharing do
   @moduledoc """
   The Sharing context: public share links and project collaborators.
 
@@ -9,14 +9,14 @@ defmodule Typster.Sharing do
 
   import Ecto.Query, warn: false
 
-  alias Typster.Accounts.Scope
-  alias Typster.Accounts.User
-  alias Typster.Projects
-  alias Typster.Repo
-  alias Typster.Sharing.Collaboration
-  alias Typster.Sharing.Collaborator
-  alias Typster.Sharing.Notifier
-  alias Typster.Sharing.ShareLink
+  alias Asler.Accounts.Scope
+  alias Asler.Accounts.User
+  alias Asler.Projects
+  alias Asler.Repo
+  alias Asler.Sharing.Collaboration
+  alias Asler.Sharing.Collaborator
+  alias Asler.Sharing.Notifier
+  alias Asler.Sharing.ShareLink
 
   ## Share links
 
@@ -110,7 +110,7 @@ defmodule Typster.Sharing do
   read-only shared/embedded view (and feed the client-side Typst compiler).
   """
   def files_for_link(%ShareLink{project_id: project_id}) do
-    Typster.Projects.File
+    Asler.Projects.File
     |> where([f], f.project_id == ^project_id)
     |> order_by([f], asc: f.path)
     |> Repo.all()
@@ -138,13 +138,13 @@ defmodule Typster.Sharing do
   def fork_stats(%ShareLink{project_id: project_id}) do
     files =
       Repo.aggregate(
-        from(f in Typster.Projects.File, where: f.project_id == ^project_id),
+        from(f in Asler.Projects.File, where: f.project_id == ^project_id),
         :count
       )
 
     {assets, bytes} =
       Repo.one(
-        from(a in Typster.Assets.Asset,
+        from(a in Asler.Assets.Asset,
           where: a.project_id == ^project_id,
           select: {count(a.id), coalesce(sum(a.size), 0)}
         )
@@ -165,7 +165,7 @@ defmodule Typster.Sharing do
   Returns `{:ok, project}`, `{:error, changeset}` for a bad name,
   `{:error, :forbidden}` when the owner has not enabled copying,
   `{:error, :not_found}` for an unknown token or anonymous visitor. `opts` are
-  passed to `Typster.Projects.fork_project/4` (e.g. `:on_progress`).
+  passed to `Asler.Projects.fork_project/4` (e.g. `:on_progress`).
   """
   def fork_via_link(scope, token, attrs, opts \\ [])
 
@@ -189,7 +189,7 @@ defmodule Typster.Sharing do
   the link's project.
 
   Whether a link may hand out seats is decided by
-  `Typster.Sharing.Collaboration` — the Pro-only policy (the link's `open_edit`
+  `Asler.Sharing.Collaboration` — the Pro-only policy (the link's `open_edit`
   flag **and** the **owner's** `:share_open_collaboration` entitlement; the
   sharer's plan decides, exactly like the embed sandbox). The open-core build
   always denies. Idempotent: re-joining is a no-op success, and a prior
@@ -387,7 +387,7 @@ defmodule Typster.Sharing do
   ## Internal
 
   defp deliver_invite_quietly(%Collaborator{} = collaborator, project) do
-    url = "#{TypsterWeb.Endpoint.url()}/invites/#{collaborator.id}"
+    url = "#{AslerWeb.Endpoint.url()}/invites/#{collaborator.id}"
     Notifier.deliver_collaborator_invite(collaborator.email, project.name, url)
   rescue
     _ -> :ok

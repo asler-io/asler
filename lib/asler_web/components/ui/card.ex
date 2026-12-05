@@ -1,6 +1,6 @@
-defmodule TypsterWeb.Components.UI.Card do
+defmodule AslerWeb.Components.UI.Card do
   @moduledoc """
-  Card component aligned with Typster theme tokens.
+  Card component aligned with Asler theme tokens.
   """
   use Phoenix.Component
 

@@ -1,11 +1,11 @@
-defmodule Typster.TemplatesTest do
-  use Typster.DataCase, async: true
+defmodule Asler.TemplatesTest do
+  use Asler.DataCase, async: true
 
-  alias Typster.Templates
+  alias Asler.Templates
 
   setup do
-    user = Typster.AccountsFixtures.user_fixture()
-    %{scope: Typster.Accounts.Scope.for_user(user)}
+    user = Asler.AccountsFixtures.user_fixture()
+    %{scope: Asler.Accounts.Scope.for_user(user)}
   end
 
   test "create_from_upload keeps valid text sources and refuses the rest", %{scope: scope} do
@@ -30,7 +30,7 @@ defmodule Typster.TemplatesTest do
     assert listed.id == tpl.id
     assert listed.content == "= Paper"
 
-    other = Typster.Accounts.Scope.for_user(Typster.AccountsFixtures.user_fixture())
+    other = Asler.Accounts.Scope.for_user(Asler.AccountsFixtures.user_fixture())
     assert Templates.list_templates(other) == []
 
     assert {:ok, _} = Templates.delete_template(scope, tpl)

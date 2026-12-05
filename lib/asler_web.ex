@@ -1,12 +1,12 @@
-defmodule TypsterWeb do
+defmodule AslerWeb do
   @moduledoc """
   The entrypoint for defining your web interface, such
   as controllers, components, channels, and so on.
 
   This can be used in your application as:
 
-      use TypsterWeb, :controller
-      use TypsterWeb, :html
+      use AslerWeb, :controller
+      use AslerWeb, :html
 
   The definitions below will be executed for every controller,
   component, etc, so keep them short and clean, focused
@@ -40,7 +40,7 @@ defmodule TypsterWeb do
     quote do
       use Phoenix.Controller, formats: [:html, :json]
 
-      use Gettext, backend: TypsterWeb.Gettext
+      use Gettext, backend: AslerWeb.Gettext
 
       import Plug.Conn
 
@@ -80,26 +80,26 @@ defmodule TypsterWeb do
   defp html_helpers do
     quote do
       # Translation
-      use Gettext, backend: TypsterWeb.Gettext
+      use Gettext, backend: AslerWeb.Gettext
 
       # HTML escaping functionality
       import Phoenix.HTML
       # Core UI components
-      import TypsterWeb.CoreComponents
+      import AslerWeb.CoreComponents
 
       # Import SaladUI components
-      import TypsterWeb.Components.UI.Card
-      import TypsterWeb.Components.UI.Dialog
-      import TypsterWeb.Components.UI.Badge
-      import TypsterWeb.Components.UI.Separator
-      import TypsterWeb.Components.UI.Skeleton
-      import TypsterWeb.Components.UI.Toast
-      import TypsterWeb.Components.UI.Breadcrumb
-      import TypsterWeb.Components.UI.Tooltip
+      import AslerWeb.Components.UI.Card
+      import AslerWeb.Components.UI.Dialog
+      import AslerWeb.Components.UI.Badge
+      import AslerWeb.Components.UI.Separator
+      import AslerWeb.Components.UI.Skeleton
+      import AslerWeb.Components.UI.Toast
+      import AslerWeb.Components.UI.Breadcrumb
+      import AslerWeb.Components.UI.Tooltip
 
       # Common modules used in templates
       alias Phoenix.LiveView.JS
-      alias TypsterWeb.Layouts
+      alias AslerWeb.Layouts
 
       # Routes generation with the ~p sigil
       unquote(verified_routes())
@@ -109,9 +109,9 @@ defmodule TypsterWeb do
   def verified_routes do
     quote do
       use Phoenix.VerifiedRoutes,
-        endpoint: TypsterWeb.Endpoint,
-        router: TypsterWeb.Router,
-        statics: TypsterWeb.static_paths()
+        endpoint: AslerWeb.Endpoint,
+        router: AslerWeb.Router,
+        statics: AslerWeb.static_paths()
     end
   end
 

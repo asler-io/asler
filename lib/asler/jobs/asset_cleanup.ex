@@ -1,19 +1,19 @@
-defmodule Typster.Jobs.AssetCleanup do
+defmodule Asler.Jobs.AssetCleanup do
   @moduledoc "Oban job that deletes assets whose parent project no longer exists"
   use Oban.Worker, queue: :default, max_attempts: 3
 
   @impl Oban.Worker
   def perform(_job) do
-    alias Typster.Repo
+    alias Asler.Repo
 
     import Ecto.Query
 
-    all_assets = Repo.all(Typster.Assets.Asset)
+    all_assets = Repo.all(Asler.Assets.Asset)
 
     # `select: p.id` already returns a flat list of ids — use it directly (a
     # MapSet keeps the membership check O(1) across many assets).
     project_ids =
-      from(p in Typster.Projects.Project, select: p.id)
+      from(p in Asler.Projects.Project, select: p.id)
       |> Repo.all()
       |> MapSet.new()
 

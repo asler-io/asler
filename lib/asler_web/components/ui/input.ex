@@ -1,6 +1,6 @@
-defmodule TypsterWeb.Components.UI.Input do
+defmodule AslerWeb.Components.UI.Input do
   @moduledoc """
-  Input component aligned with Typster theme tokens.
+  Input component aligned with Asler theme tokens.
   """
   use Phoenix.Component
 

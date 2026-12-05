@@ -1,12 +1,12 @@
-defmodule Typster.Revisions do
+defmodule Asler.Revisions do
   @moduledoc """
   The Revisions context.
   """
 
   import Ecto.Query, warn: false
-  alias Typster.Accounts.Scope
-  alias Typster.Repo
-  alias Typster.Projects.FileRevision
+  alias Asler.Accounts.Scope
+  alias Asler.Repo
+  alias Asler.Projects.FileRevision
 
   def get_revision!(%Scope{user: user}, id) do
     from(r in FileRevision,
@@ -27,7 +27,7 @@ defmodule Typster.Revisions do
   end
 
   def create_revision(%Scope{} = scope, file_id, content) do
-    _file = Typster.Files.get_file!(scope, file_id)
+    _file = Asler.Files.get_file!(scope, file_id)
     sequence = get_next_sequence(scope, file_id)
 
     %FileRevision{file_id: file_id, inserted_at: DateTime.utc_now(:second)}
@@ -39,7 +39,7 @@ defmodule Typster.Revisions do
   end
 
   def list_revisions(%Scope{} = scope, file_id) do
-    _file = Typster.Files.get_file!(scope, file_id)
+    _file = Asler.Files.get_file!(scope, file_id)
 
     from(r in FileRevision,
       where: r.file_id == ^file_id,
@@ -50,13 +50,13 @@ defmodule Typster.Revisions do
 
   def restore_revision(%Scope{} = scope, revision_id) do
     revision = get_revision!(scope, revision_id)
-    file = Typster.Files.get_file!(scope, revision.file_id)
+    file = Asler.Files.get_file!(scope, revision.file_id)
 
-    Typster.Files.update_file_content(scope, file, revision.content)
+    Asler.Files.update_file_content(scope, file, revision.content)
   end
 
   defp get_next_sequence(scope, file_id) do
-    _file = Typster.Files.get_file!(scope, file_id)
+    _file = Asler.Files.get_file!(scope, file_id)
 
     from(r in FileRevision,
       where: r.file_id == ^file_id,

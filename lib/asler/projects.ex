@@ -1,13 +1,13 @@
-defmodule Typster.Projects do
+defmodule Asler.Projects do
   @moduledoc """
   The Projects context.
   """
 
   import Ecto.Query, warn: false
-  alias Typster.Accounts.Scope
-  alias Typster.Repo
-  alias Typster.Projects.Project
-  alias Typster.Sharing.Collaborator
+  alias Asler.Accounts.Scope
+  alias Asler.Repo
+  alias Asler.Projects.Project
+  alias Asler.Sharing.Collaborator
 
   def list_projects(%Scope{user: user}) do
     from(p in Project,
@@ -25,7 +25,7 @@ defmodule Typster.Projects do
   can reach — owned or shared as an accepted collaborator.
   """
   def file_counts(%Scope{user: user}) do
-    from(f in Typster.Projects.File,
+    from(f in Asler.Projects.File,
       join: p in Project,
       on: f.project_id == p.id,
       left_join: c in Collaborator,
@@ -92,7 +92,7 @@ defmodule Typster.Projects do
 
   Does **not** authorize against `source` — the caller must have already
   established read access (e.g. via a share-link token in
-  `Typster.Sharing.fork_via_link/4`, or ownership).
+  `Asler.Sharing.fork_via_link/4`, or ownership).
 
   Options:
 
@@ -105,7 +105,7 @@ defmodule Typster.Projects do
   and also when the calling process is killed mid-copy (Cancel, a closed
   tab) — the transaction rolls back, so no half-copied project is left
   behind. The S3 objects copied before that are removed by a
-  `Typster.Jobs.ForkCleanup` safety net enqueued *before* the transaction
+  `Asler.Jobs.ForkCleanup` safety net enqueued *before* the transaction
   starts (so a rollback can't undo it); it waits while the copy holds the
   fork's advisory lock and does nothing once the fork has committed.
   """
@@ -115,7 +115,7 @@ defmodule Typster.Projects do
 
     if changeset.valid? do
       fork_id = Ecto.Changeset.get_field(changeset, :id)
-      :ok = Typster.Assets.schedule_fork_cleanup(fork_id, source.id)
+      :ok = Asler.Assets.schedule_fork_cleanup(fork_id, source.id)
       Repo.transaction(fn -> insert_fork!(changeset, fork_id, source.id, on_progress) end)
     else
       {:error, %{changeset | action: :insert}}
@@ -125,7 +125,7 @@ defmodule Typster.Projects do
   # Inside the fork transaction, holding the fork's advisory lock so the
   # cleanup job waits until the copy commits or rolls back.
   defp insert_fork!(changeset, fork_id, source_id, on_progress) do
-    Typster.Assets.lock_fork!(fork_id)
+    Asler.Assets.lock_fork!(fork_id)
 
     case Repo.insert(changeset) do
       {:ok, fork} -> copy_project_contents!(source_id, fork, on_progress)
@@ -138,7 +138,7 @@ defmodule Typster.Projects do
     copy_files!(source_id, fork.id)
     on_progress.({:files})
 
-    case Typster.Assets.copy_project_assets(source_id, fork.id, on_progress) do
+    case Asler.Assets.copy_project_assets(source_id, fork.id, on_progress) do
       :ok -> fork
       {:error, _reason} -> Repo.rollback(:asset_copy_failed)
     end
@@ -149,7 +149,7 @@ defmodule Typster.Projects do
   # copy never depends on insertion order.
   defp copy_files!(source_id, fork_id) do
     files =
-      from(f in Typster.Projects.File,
+      from(f in Asler.Projects.File,
         where: f.project_id == ^source_id,
         order_by: [asc: f.path]
       )
@@ -158,7 +158,7 @@ defmodule Typster.Projects do
     id_map =
       Map.new(files, fn f ->
         copy =
-          Repo.insert!(%Typster.Projects.File{
+          Repo.insert!(%Asler.Projects.File{
             project_id: fork_id,
             path: f.path,
             content: f.content,
@@ -169,7 +169,7 @@ defmodule Typster.Projects do
       end)
 
     for f <- files, f.parent_id != nil do
-      from(c in Typster.Projects.File, where: c.id == ^Map.fetch!(id_map, f.id))
+      from(c in Asler.Projects.File, where: c.id == ^Map.fetch!(id_map, f.id))
       |> Repo.update_all(set: [parent_id: Map.fetch!(id_map, f.parent_id)])
     end
 

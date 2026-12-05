@@ -14,7 +14,7 @@
   function apply(preference) {
     const explicit = preference === "light" || preference === "dark"
     root.dataset.themePreference = explicit ? preference : "system"
-    const forced = document.getElementById("typster-embed")?.dataset.theme
+    const forced = document.getElementById("asler-embed")?.dataset.theme
     const effective = explicit ? preference : (system.matches ? "dark" : "light")
     root.dataset.theme = forced === "light" || forced === "dark" ? forced : effective
     syncControls()

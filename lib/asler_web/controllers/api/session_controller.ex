@@ -1,7 +1,7 @@
-defmodule TypsterWeb.Api.SessionController do
-  use TypsterWeb, :controller
+defmodule AslerWeb.Api.SessionController do
+  use AslerWeb, :controller
 
-  alias Typster.Accounts
+  alias Asler.Accounts
 
   def create(conn, %{"email" => email, "password" => password}) do
     if user = Accounts.get_user_by_email_and_password(email, password) do

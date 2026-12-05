@@ -1,10 +1,10 @@
-defmodule Typster.AccountsTest do
-  use Typster.DataCase
+defmodule Asler.AccountsTest do
+  use Asler.DataCase
 
-  alias Typster.Accounts
+  alias Asler.Accounts
 
-  import Typster.AccountsFixtures
-  alias Typster.Accounts.{User, UserToken}
+  import Asler.AccountsFixtures
+  alias Asler.Accounts.{User, UserToken}
 
   describe "get_user_by_email/1" do
     test "does not return the user if the email does not exist" do

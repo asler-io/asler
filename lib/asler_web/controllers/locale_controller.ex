@@ -1,5 +1,5 @@
-defmodule TypsterWeb.LocaleController do
-  use TypsterWeb, :controller
+defmodule AslerWeb.LocaleController do
+  use AslerWeb, :controller
 
   @supported ~w(en ru)
 

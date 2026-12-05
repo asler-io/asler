@@ -1,9 +1,9 @@
-defmodule TypsterWeb.Layouts do
+defmodule AslerWeb.Layouts do
   @moduledoc """
   This module holds layouts and related functionality
   used by your application.
   """
-  use TypsterWeb, :html
+  use AslerWeb, :html
 
   # Embed all files in layouts/* within this module.
   # The default root.html.heex file contains the HTML
@@ -50,9 +50,9 @@ defmodule TypsterWeb.Layouts do
   def mk_nav(assigns) do
     ~H"""
     <header class="mk-nav">
-      <a href={~p"/"} class="mk-brand" aria-label="Typster">
-        <img class="mk-brand-mark" src={~p"/images/typster-mark.svg"} alt="" aria-hidden="true" />
-        <span>Typster</span>
+      <a href={~p"/"} class="mk-brand" aria-label="Asler">
+        <img class="mk-brand-mark" src={~p"/images/asler-mark.svg"} alt="" aria-hidden="true" />
+        <span>Asler</span>
       </a>
       <button
         :if={@nav_links != []}
@@ -82,13 +82,11 @@ defmodule TypsterWeb.Layouts do
       </nav>
       <div class="mk-nav-cta">
         <.link
-          href={
-            ~p"/locale/#{if Gettext.get_locale(TypsterWeb.Gettext) == "ru", do: "en", else: "ru"}"
-          }
+          href={~p"/locale/#{if Gettext.get_locale(AslerWeb.Gettext) == "ru", do: "en", else: "ru"}"}
           class="mk-btn mk-btn-ghost mk-btn-sm"
           aria-label={gettext("editor.topbar.language")}
         >
-          {if Gettext.get_locale(TypsterWeb.Gettext) == "ru", do: "EN", else: "RU"}
+          {if Gettext.get_locale(AslerWeb.Gettext) == "ru", do: "EN", else: "RU"}
         </.link>
         <button
           class="mk-btn mk-btn-ghost mk-btn-sm mk-theme-toggle"

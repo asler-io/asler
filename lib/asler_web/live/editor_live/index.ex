@@ -1,14 +1,14 @@
-defmodule TypsterWeb.EditorLive.Index do
-  use TypsterWeb, :live_view
+defmodule AslerWeb.EditorLive.Index do
+  use AslerWeb, :live_view
 
   require Logger
 
-  alias Typster.Assets
-  alias Typster.Features
-  alias Typster.Files
-  alias Typster.Projects
-  alias Typster.Revisions
-  alias Typster.Sharing
+  alias Asler.Assets
+  alias Asler.Features
+  alias Asler.Files
+  alias Asler.Projects
+  alias Asler.Revisions
+  alias Asler.Sharing
 
   # Stable avatar colours for the share People list (hashed from the email).
   @collab_palette ~w(#6366f1 #8b5cf6 #0ea5e9 #10b981 #f43f5e #f59e0b)
@@ -39,8 +39,8 @@ defmodule TypsterWeb.EditorLive.Index do
     main_file = initial_file(file_tree)
 
     if connected?(socket) and scope.user do
-      TypsterWeb.Presence.track_user(self(), project.id, scope.user)
-      Phoenix.PubSub.subscribe(Typster.PubSub, TypsterWeb.Presence.topic(project.id))
+      AslerWeb.Presence.track_user(self(), project.id, scope.user)
+      Phoenix.PubSub.subscribe(Asler.PubSub, AslerWeb.Presence.topic(project.id))
     end
 
     {:ok,
@@ -48,8 +48,8 @@ defmodule TypsterWeb.EditorLive.Index do
      |> assign(:project, project)
      |> assign(:owner?, Projects.owner?(scope, project))
      # Real-time Yjs co-editing — off by default until the editor content
-     # binding is finished. Enable per-env with `config :typster, collab_enabled: true`.
-     |> assign(:collab?, Application.get_env(:typster, :collab_enabled, false))
+     # binding is finished. Enable per-env with `config :asler, collab_enabled: true`.
+     |> assign(:collab?, Application.get_env(:asler, :collab_enabled, false))
      |> assign(:collaborators, present_collaborators(scope, project.id))
      |> assign(:file_tree, file_tree)
      |> assign(:assets, assets)
@@ -135,7 +135,7 @@ defmodule TypsterWeb.EditorLive.Index do
 
     with {:ok, _} <- Ecto.UUID.cast(file_id),
          true <- is_binary(content),
-         %Typster.Projects.File{} = file <- Files.get_file(scope, file_id),
+         %Asler.Projects.File{} = file <- Files.get_file(scope, file_id),
          true <- file.project_id == socket.assigns.project.id,
          {:ok, updated_file} <- Files.update_file_content(scope, file, content) do
       Revisions.create_revision(scope, file_id, content)
@@ -351,7 +351,7 @@ defmodule TypsterWeb.EditorLive.Index do
 
   # The flag can be flipped by any owner, but it only has effect when the
   # owner's plan carries :share_open_collaboration (the join path re-checks via
-  # Typster.Sharing.Collaboration) — so Free owners just see the locked row.
+  # Asler.Sharing.Collaboration) — so Free owners just see the locked row.
   @impl true
   def handle_event("share_toggle_open_edit", _params, socket) do
     with link when not is_nil(link) <- socket.assigns.share_link,
@@ -458,7 +458,7 @@ defmodule TypsterWeb.EditorLive.Index do
     seq = if is_integer(params["seq"]), do: params["seq"]
     socket = refresh_tree(socket)
 
-    with %Typster.Projects.File{} = file <-
+    with %Asler.Projects.File{} = file <-
            Enum.find(socket.assigns.file_tree, &(&1.path == path)),
          true <- Files.editable_file?(file) do
       {:noreply, open_file(socket, file, "jump", seq)}
@@ -515,7 +515,7 @@ defmodule TypsterWeb.EditorLive.Index do
 
   @impl true
   def handle_event("set_file_view", %{"mode" => mode}, socket) do
-    {:noreply, assign(socket, :file_view_mode, TypsterWeb.FileTree.mode(mode))}
+    {:noreply, assign(socket, :file_view_mode, AslerWeb.FileTree.mode(mode))}
   end
 
   @impl true
@@ -1036,7 +1036,7 @@ defmodule TypsterWeb.EditorLive.Index do
   # The other people currently present in this project's editor (excludes self).
   defp present_collaborators(scope, project_id) do
     exclude = scope && scope.user && scope.user.id
-    TypsterWeb.Presence.list_collaborators(project_id, exclude)
+    AslerWeb.Presence.list_collaborators(project_id, exclude)
   end
 
   # Initials/display-name for the account avatar, derived from the email local
@@ -1079,19 +1079,19 @@ defmodule TypsterWeb.EditorLive.Index do
   end
 
   # Open-count stats for the owner's link — a Pro capability. On Free (or the
-  # open-core build) `Typster.Analytics` is a no-op returning zeros, so we only
+  # open-core build) `Asler.Analytics` is a no-op returning zeros, so we only
   # surface the panel when the owner is entitled.
   defp share_analytics(scope, link) do
-    if Features.can?(scope, :share_link_analytics), do: Typster.Analytics.summary(link.token)
+    if Features.can?(scope, :share_link_analytics), do: Asler.Analytics.summary(link.token)
   end
 
   # The analytics panel's markup is a Pro-only HEEx block that lives in the Pro
-  # repo (`Typster.Pro.Analytics.Components`). The host invokes it at runtime and
+  # repo (`Asler.Pro.Analytics.Components`). The host invokes it at runtime and
   # passes the host-resolved summary + translated labels (the Pro component can't
   # call the host's `~p`/`gettext`). Open core has no component → renders nothing
   # (the panel is only ever shown to entitled owners anyway).
   defp pro_analytics_panel(assigns) do
-    case Typster.Analytics.components() do
+    case Asler.Analytics.components() do
       nil -> ~H""
       # `apply/3` keeps this a pure runtime call — no compile-time reference to
       # the Pro component, so the open-core build stays warning-clean.
@@ -1132,7 +1132,7 @@ defmodule TypsterWeb.EditorLive.Index do
   # user id, so they share the exact colour of their presence avatar and cursor;
   # a still-pending invite has only an email, so it falls back to an email hash.
   defp collab_initials(%{email: email}), do: email |> initials_from(2)
-  defp collab_color(%{user_id: id}) when is_binary(id), do: TypsterWeb.Presence.color_for(id)
+  defp collab_color(%{user_id: id}) when is_binary(id), do: AslerWeb.Presence.color_for(id)
   defp collab_color(%{email: email}), do: Enum.at(@collab_palette, :erlang.phash2(email, 6))
 
   # The signed-in user's remote-cursor colour. Keyed on the user **id** via the
@@ -1140,7 +1140,7 @@ defmodule TypsterWeb.EditorLive.Index do
   # always the same colour — and two different users never collide (distinct
   # emails can hash to the same slot; ids don't for our small user set).
   defp current_user_color(%{user: %{id: id}}) when not is_nil(id),
-    do: TypsterWeb.Presence.color_for(id)
+    do: AslerWeb.Presence.color_for(id)
 
   defp current_user_color(_), do: List.first(@collab_palette)
 

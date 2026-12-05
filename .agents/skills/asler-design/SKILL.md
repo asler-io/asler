@@ -1,9 +1,9 @@
 ---
-name: typster-design
-description: Design system, aesthetic direction, and copy voice guide for all Typster frontend work. Use this skill whenever the user is building, editing, reviewing, or extending any page or component in the Typster web app — landing page, app UI, marketing sections, new routes, or any .heex template or CSS. Also trigger when the user asks about tokens, copy, components, dark mode, animations, redesign direction, or wants to add a new section, page, or design pattern. When a new design decision is made, update the relevant guide doc to keep it current.
+name: asler-design
+description: Design system, aesthetic direction, and copy voice guide for all Asler frontend work. Use this skill whenever the user is building, editing, reviewing, or extending any page or component in the Asler web app — landing page, app UI, marketing sections, new routes, or any .heex template or CSS. Also trigger when the user asks about tokens, copy, components, dark mode, animations, redesign direction, or wants to add a new section, page, or design pattern. When a new design decision is made, update the relevant guide doc to keep it current.
 ---
 
-# Typster Design System
+# Asler Design System
 
 Two docs to read before any frontend work:
 
@@ -12,11 +12,11 @@ Two docs to read before any frontend work:
 
 When they conflict, the redesign guide wins — it represents intent, the style doc represents current state.
 
-**Two surfaces, one system.** The marketing landing page uses `.mk-*` classes; the authenticated app (editor, projects, settings, auth) uses `.ts-*` classes in `assets/css/_typster_ui.css` that **alias the same `--mk-*` tokens**, so dark mode and accent work for free, and reuses the landing's floating `.mk-nav` and Instrument Serif italic accent. The app's component catalog, the per-user accent system (`[data-accent]`), Shiki Typst highlighting, and the white-"paper" preview all live in the **"Product UI (`.ts-*`)"** section of `docs/landing-style.md` — read it before touching editor/projects/settings/auth.
+**Two surfaces, one system.** The marketing landing page uses `.mk-*` classes; the authenticated app (editor, projects, settings, auth) uses `.ts-*` classes in `assets/css/_asler_ui.css` that **alias the same `--mk-*` tokens**, so dark mode and accent work for free, and reuses the landing's floating `.mk-nav` and Instrument Serif italic accent. The app's component catalog, the per-user accent system (`[data-accent]`), Shiki Typst highlighting, and the white-"paper" preview all live in the **"Product UI (`.ts-*`)"** section of `docs/landing-style.md` — read it before touching editor/projects/settings/auth.
 
 ## Aesthetic lane (internalize this)
 
-Typster is an academic/research tool. The peer set is typst.app, Overleaf, Linear, distill.pub — not consumer SaaS, not Framer templates, not Web3.
+Asler is an academic/research tool. The peer set is typst.app, Overleaf, Linear, distill.pub — not consumer SaaS, not Framer templates, not Web3.
 
 The page must read as *trustworthy enough to commit a dissertation to* before it reads as cool.
 
@@ -50,9 +50,9 @@ The page must read as *trustworthy enough to commit a dissertation to* before it
 
 ## Copy voice: zoomer-academic
 
-Typster copy lives at the intersection of a citation style guide and a group chat. Precise enough to earn trust, loose enough to feel human.
+Asler copy lives at the intersection of a citation style guide and a group chat. Precise enough to earn trust, loose enough to feel human.
 
-- **Typster is a verb.** "Just Typster it." "You've been Typstering." Let the brand act, not just sit there.
+- **Asler is a verb.** "Just Asler it." "You've been Aslering." Let the brand act, not just sit there.
 - **Dry wit over hype.** No exclamation marks in body copy. Deadpan > cheerful.
 - **Real terms, casual delivery.** Use the actual vocabulary — compile, typeset, LaTeX, diff — without the stiff formality. "compiles in ~200ms" not "renders documents with sub-200ms latency."
 - **Sentence case everywhere.** Headlines, buttons, labels. All of it.
@@ -71,7 +71,7 @@ Typster copy lives at the intersection of a citation style guide and a group cha
 Toast returns a dismiss function. Duration `0` = persistent. Type: `default` | `success` | `warning` | `error` | `info`.
 Dialog titles support `<em>` for Instrument Serif italic — consistent with hero and auth card.
 
-**Product UI (`.ts-*`).** App-side primitives in `_typster_ui.css`: `.ts-serif` (serif accent), `.ts-seg` (segmented control), `.ts-pill` (status pill), `.ts-window`/`.ts-formatbar`/`.ts-outline`/`.ts-statusbar` (editor chrome), `.ts-project-icon`, `.ts-swatch`, `.ts-emptystate`, `.ts-card--action`, `.ts-prefrow`. Full table + behavior in `docs/landing-style.md` → "Product UI (`.ts-*`)". Extend these before inventing app components.
+**Product UI (`.ts-*`).** App-side primitives in `_asler_ui.css`: `.ts-serif` (serif accent), `.ts-seg` (segmented control), `.ts-pill` (status pill), `.ts-window`/`.ts-formatbar`/`.ts-outline`/`.ts-statusbar` (editor chrome), `.ts-project-icon`, `.ts-swatch`, `.ts-emptystate`, `.ts-card--action`, `.ts-prefrow`. Full table + behavior in `docs/landing-style.md` → "Product UI (`.ts-*`)". Extend these before inventing app components.
 
 **Editor (CodeMirror) caveat.** Typst highlighting is Shiki-based decorations (`typst_highlight.js`); all CodeMirror imports must resolve to a **single** `@codemirror/view`/`state` instance (editor.js composes `basicSetup` from granular `@codemirror/*` packages, not the `codemirror` meta-package) or decorations and keymaps silently break. A proper `codemirror-lang-typst` Lezer grammar is a tracked README roadmap item. Find & replace uses a **custom panel** (`.ts-cm-search`, `cm_search_panel.js` via `search({ createPanel })`) — token-styled icon toggles (`Aa`/`.*`/whole-word), a live match count, and a labelled Select all / Replace all — opened by the format-bar Find button (`cmd: "search"`) or ⌘F. Don't reintroduce CodeMirror's default search panel.
 

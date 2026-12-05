@@ -1,11 +1,11 @@
-defmodule TypsterWeb.E2EAuthController do
-  use TypsterWeb, :controller
+defmodule AslerWeb.E2EAuthController do
+  use AslerWeb, :controller
 
-  alias Typster.Accounts
-  alias Typster.Accounts.Scope
-  alias Typster.Accounts.User
-  alias Typster.Repo
-  alias TypsterWeb.UserAuth
+  alias Asler.Accounts
+  alias Asler.Accounts.Scope
+  alias Asler.Accounts.User
+  alias Asler.Repo
+  alias AslerWeb.UserAuth
 
   def create(conn, params) do
     email =
@@ -51,6 +51,6 @@ defmodule TypsterWeb.E2EAuthController do
 
   defp default_email do
     unique = System.unique_integer([:positive, :monotonic])
-    "e2e-#{unique}@typster.test"
+    "e2e-#{unique}@asler.test"
   end
 end

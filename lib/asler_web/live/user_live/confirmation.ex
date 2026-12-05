@@ -1,7 +1,7 @@
-defmodule TypsterWeb.UserLive.Confirmation do
-  use TypsterWeb, :live_view
+defmodule AslerWeb.UserLive.Confirmation do
+  use AslerWeb, :live_view
 
-  alias Typster.Accounts
+  alias Asler.Accounts
 
   @impl true
   def render(assigns) do

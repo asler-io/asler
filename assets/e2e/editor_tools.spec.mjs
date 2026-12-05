@@ -99,9 +99,18 @@ test.describe('editor tools', () => {
     await expect(page.locator('#editor-container .cm-content')).toBeVisible({ timeout: 10_000 })
     await expect(page.locator('#wrap-toggle button')).toHaveAttribute('aria-pressed', 'false')
 
+    await page.evaluate(() => {
+      localStorage.setItem('typster:wrap', localStorage.getItem('asler:wrap'))
+      localStorage.removeItem('asler:wrap')
+    })
+    await page.reload()
+    await expect(page.locator('#editor-container .cm-content')).toBeVisible({ timeout: 10_000 })
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+
     await page.locator('#editor-container .cm-content').click()
     await page.keyboard.press('Alt+z')
     await expect(page.locator('#wrap-toggle button')).toHaveAttribute('aria-pressed', 'true')
+    expect(await page.evaluate(() => localStorage.getItem('asler:wrap'))).toBe('1')
   })
 
   test('the preview counts pages, jumps between them, and zooms', async ({ page }) => {

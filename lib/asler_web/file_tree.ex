@@ -1,11 +1,11 @@
-defmodule TypsterWeb.FileTree do
+defmodule AslerWeb.FileTree do
   @moduledoc """
   Builds and renders the editor sidebar's file/asset navigation in three view
   modes — `:tree` (foldable folders), `:smart` (single-file folders inlined as
   `dir/file.ext`), and `:flat` (full paths) — from a flat list of `%File{}` /
   `%Asset{}` records keyed by their `path`/`filename`.
   """
-  use TypsterWeb, :html
+  use AslerWeb, :html
 
   @doc "Short label for the current view mode (for the switcher button)."
   def view_label(:smart), do: gettext("editor.view.smart")
@@ -27,7 +27,7 @@ defmodule TypsterWeb.FileTree do
       %{
         path: f.path,
         id: f.id,
-        editable: Typster.Files.editable_file?(f),
+        editable: Asler.Files.editable_file?(f),
         asset?: false,
         pinned: Map.get(f, :pinned, false),
         insert: if(f.path != current_path, do: insert_snippet(f.path, current_path))
@@ -46,7 +46,7 @@ defmodule TypsterWeb.FileTree do
   def asset_nodes(assets, mode, font_families \\ %{}, current_path \\ nil) do
     assets
     |> Enum.map(fn a ->
-      kind = Typster.Assets.kind(a)
+      kind = Asler.Assets.kind(a)
 
       %{
         path: a.filename,
@@ -68,7 +68,7 @@ defmodule TypsterWeb.FileTree do
   defp asset_chip_kind(_), do: "file"
 
   defp asset_meta(a, :font, families) do
-    case Map.get(families, Typster.Assets.reference_path(a), []) do
+    case Map.get(families, Asler.Assets.reference_path(a), []) do
       [] -> human_size(a.size)
       names -> Enum.join(names, ", ")
     end
@@ -78,7 +78,7 @@ defmodule TypsterWeb.FileTree do
   defp asset_meta(a, _kind, _families), do: human_size(a.size)
 
   defp asset_meta_title(a, :font, families) do
-    case Map.get(families, Typster.Assets.reference_path(a), []) do
+    case Map.get(families, Asler.Assets.reference_path(a), []) do
       [family | _] -> gettext("editor.assets.font_hint", family: family)
       [] -> nil
     end
@@ -95,7 +95,7 @@ defmodule TypsterWeb.FileTree do
   def asset_insert(a, kind, families \\ %{}, current_path \\ nil)
 
   def asset_insert(a, :font, families, _current_path) do
-    case Map.get(families, Typster.Assets.reference_path(a), []) do
+    case Map.get(families, Asler.Assets.reference_path(a), []) do
       [family | _] -> ~s|#set text(font: #{typst_string(family)})|
       [] -> nil
     end
@@ -104,7 +104,7 @@ defmodule TypsterWeb.FileTree do
   def asset_insert(_a, :web_font, _families, _current_path), do: nil
 
   def asset_insert(a, _kind, _families, current_path),
-    do: insert_snippet(Typster.Assets.reference_path(a), current_path)
+    do: insert_snippet(Asler.Assets.reference_path(a), current_path)
 
   # Typst call each extension is inserted with; anything else is `#read`.
   @insert_calls %{

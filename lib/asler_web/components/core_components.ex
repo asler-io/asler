@@ -1,4 +1,4 @@
-defmodule TypsterWeb.CoreComponents do
+defmodule AslerWeb.CoreComponents do
   @moduledoc """
   Provides core UI components.
 
@@ -27,7 +27,7 @@ defmodule TypsterWeb.CoreComponents do
 
   """
   use Phoenix.Component
-  use Gettext, backend: TypsterWeb.Gettext
+  use Gettext, backend: AslerWeb.Gettext
 
   alias Phoenix.LiveView.JS
 
@@ -462,9 +462,9 @@ defmodule TypsterWeb.CoreComponents do
     # with our gettext backend as first argument. Translations are
     # available in the errors.po file (as we use the "errors" domain).
     if count = opts[:count] do
-      Gettext.dngettext(TypsterWeb.Gettext, "errors", msg, msg, count, opts)
+      Gettext.dngettext(AslerWeb.Gettext, "errors", msg, msg, count, opts)
     else
-      Gettext.dgettext(TypsterWeb.Gettext, "errors", msg, opts)
+      Gettext.dgettext(AslerWeb.Gettext, "errors", msg, opts)
     end
   end
 

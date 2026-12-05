@@ -1,19 +1,19 @@
-defmodule Typster.Accounts.UserNotifier do
+defmodule Asler.Accounts.UserNotifier do
   @moduledoc """
   Outbound email notifications for account login, confirmation, and email changes.
   """
 
   import Swoosh.Email
 
-  alias Typster.Mailer
-  alias Typster.Accounts.User
+  alias Asler.Mailer
+  alias Asler.Accounts.User
 
   # Delivers the email using the application mailer.
   defp deliver(recipient, subject, body) do
     email =
       new()
       |> to(recipient)
-      |> from({"Typster", "contact@example.com"})
+      |> from({"Asler", "contact@example.com"})
       |> subject(subject)
       |> text_body(body)
 

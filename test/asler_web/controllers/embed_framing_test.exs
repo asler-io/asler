@@ -1,4 +1,4 @@
-defmodule TypsterWeb.EmbedFramingTest do
+defmodule AslerWeb.EmbedFramingTest do
   @moduledoc """
   Verifies the framing contract of the two public share surfaces:
 
@@ -11,13 +11,13 @@ defmodule TypsterWeb.EmbedFramingTest do
   response headers, so a plain `get/2` ConnCase request can inspect the CSP via
   `get_resp_header/2` without ever booting the LiveView socket.
   """
-  use TypsterWeb.ConnCase, async: true
+  use AslerWeb.ConnCase, async: true
 
-  alias Typster.Accounts.Scope
-  alias Typster.Sharing
+  alias Asler.Accounts.Scope
+  alias Asler.Sharing
 
-  import Typster.AccountsFixtures, only: [user_fixture: 0]
-  import Typster.ProjectsFixtures, only: [project_fixture: 1, file_fixture: 3]
+  import Asler.AccountsFixtures, only: [user_fixture: 0]
+  import Asler.ProjectsFixtures, only: [project_fixture: 1, file_fixture: 3]
 
   setup %{conn: conn} do
     owner = user_fixture()

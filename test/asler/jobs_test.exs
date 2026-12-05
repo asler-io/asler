@@ -1,11 +1,11 @@
-defmodule Typster.JobsTest do
-  use Typster.DataCase, async: true
+defmodule Asler.JobsTest do
+  use Asler.DataCase, async: true
 
-  import Typster.AccountsFixtures, only: [user_scope_fixture: 0]
-  import Typster.ProjectsFixtures, only: [project_fixture: 1, file_fixture: 3, asset_fixture: 2]
+  import Asler.AccountsFixtures, only: [user_scope_fixture: 0]
+  import Asler.ProjectsFixtures, only: [project_fixture: 1, file_fixture: 3, asset_fixture: 2]
 
-  alias Typster.{Assets, Repo, Revisions}
-  alias Typster.Jobs.{AssetCleanup, PeriodicSnapshot}
+  alias Asler.{Assets, Repo, Revisions}
+  alias Asler.Jobs.{AssetCleanup, PeriodicSnapshot}
 
   setup do
     scope = user_scope_fixture()
@@ -20,7 +20,7 @@ defmodule Typster.JobsTest do
 
       # Content moved on (e.g. autosave) but no new revision was cut yet.
       Repo.update_all(
-        from(f in Typster.Projects.File, where: f.id == ^file.id),
+        from(f in Asler.Projects.File, where: f.id == ^file.id),
         set: [content: "v2"]
       )
 

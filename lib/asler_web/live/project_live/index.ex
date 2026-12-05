@@ -1,10 +1,10 @@
-defmodule TypsterWeb.ProjectLive.Index do
-  use TypsterWeb, :live_view
+defmodule AslerWeb.ProjectLive.Index do
+  use AslerWeb, :live_view
 
-  alias Typster.Files
-  alias Typster.Projects
-  alias Typster.Sharing
-  alias Typster.Templates
+  alias Asler.Files
+  alias Asler.Projects
+  alias Asler.Sharing
+  alias Asler.Templates
 
   @impl true
   def mount(_params, _session, socket) do
@@ -189,7 +189,7 @@ defmodule TypsterWeb.ProjectLive.Index do
   defp file_count(counts, project_id), do: Map.get(counts, project_id, 0)
 
   defp project_form(params \\ %{}, action \\ nil) do
-    changeset = Projects.change_project(%Typster.Projects.Project{}, params)
+    changeset = Projects.change_project(%Asler.Projects.Project{}, params)
     changeset = if action, do: %{changeset | action: action}, else: changeset
     to_form(changeset, as: nil)
   end

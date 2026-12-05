@@ -1,16 +1,16 @@
-defmodule TypsterWeb.AssetControllerTest do
-  use TypsterWeb.ConnCase, async: true
+defmodule AslerWeb.AssetControllerTest do
+  use AslerWeb.ConnCase, async: true
 
-  import Typster.ProjectsFixtures
+  import Asler.ProjectsFixtures
 
-  alias Typster.Assets
-  alias Typster.Sharing
+  alias Asler.Assets
+  alias Asler.Sharing
 
   @font_bytes File.read!("assets/e2e/fixtures/NotoSansLycian-Regular.ttf")
 
   setup do
-    owner = Typster.AccountsFixtures.user_fixture()
-    scope = Typster.Accounts.Scope.for_user(owner)
+    owner = Asler.AccountsFixtures.user_fixture()
+    scope = Asler.Accounts.Scope.for_user(owner)
     project = project_fixture(owner)
     font = stored_asset(project, owner, "Brand.ttf", "font/ttf", @font_bytes)
     image = stored_asset(project, owner, "logo.png", "image/png", <<137, 80, 78, 71>>)
@@ -33,7 +33,7 @@ defmodule TypsterWeb.AssetControllerTest do
     end
 
     test "a stranger gets 404", %{conn: conn, project: project, font: font} do
-      stranger = Typster.AccountsFixtures.user_fixture()
+      stranger = Asler.AccountsFixtures.user_fixture()
 
       conn =
         conn |> log_in_user(stranger) |> get(~p"/projects/#{project.id}/assets/#{font.id}/raw")
@@ -113,7 +113,7 @@ defmodule TypsterWeb.AssetControllerTest do
 
   # An asset row backed by a real object in the bucket (RustFS locally and in CI).
   defp stored_asset(project, owner, filename, content_type, bytes) do
-    bucket = Application.get_env(:typster, :s3_bucket, "typster-assets")
+    bucket = Application.get_env(:asler, :s3_bucket, "asler-assets")
     _ = ExAws.S3.put_bucket(bucket, "us-east-1") |> ExAws.request()
     key = "projects/#{project.id}/assets/#{System.unique_integer([:positive])}-#{filename}"
 
@@ -121,7 +121,7 @@ defmodule TypsterWeb.AssetControllerTest do
       ExAws.S3.put_object(bucket, key, bytes, content_type: content_type) |> ExAws.request()
 
     {:ok, asset} =
-      Assets.upload_asset(Typster.Accounts.Scope.for_user(owner), project.id, key, %{
+      Assets.upload_asset(Asler.Accounts.Scope.for_user(owner), project.id, key, %{
         filename: filename,
         content_type: content_type,
         size: byte_size(bytes)

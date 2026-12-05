@@ -1,4 +1,5 @@
 import { initEditor, updateEditorContent, destroyEditor, wrapEnabled } from "./editor"
+import { readEditorPreference } from "./editor_storage"
 import { mountPreviewNav } from "./preview_nav"
 import { initTypstWorker, destroyTypstWorker, compileTypst } from "./typst_worker"
 import { installPreviewSync, syncPreviewToCursor, relocate } from "./preview_sync"
@@ -528,7 +529,7 @@ export const EditorPanelSwitcher = {
     let saved
 
     try {
-      saved = localStorage.getItem("typster:editor-panel")
+      saved = readEditorPreference("asler:editor-panel")
     } catch (_error) {}
 
     this.select(this.buttons.some((button) => button.dataset.editorPanel === saved) ? saved : "source")
@@ -564,7 +565,7 @@ export const EditorPanelSwitcher = {
 
   select(panel) {
     try {
-      localStorage.setItem("typster:editor-panel", panel)
+      localStorage.setItem("asler:editor-panel", panel)
     } catch (_error) {}
     this.buttons.forEach((button) => {
       const active = button.dataset.editorPanel === panel
@@ -735,11 +736,11 @@ export const WrapToggle = {
     this.sync = (on) => this.button?.setAttribute("aria-pressed", String(on))
     this.sync(wrapEnabled())
     this.handler = (event) => this.sync(!!event.detail?.on)
-    window.addEventListener("typster:wrap", this.handler)
+    window.addEventListener("asler:wrap", this.handler)
   },
 
   destroyed() {
-    window.removeEventListener("typster:wrap", this.handler)
+    window.removeEventListener("asler:wrap", this.handler)
   }
 }
 
@@ -770,10 +771,10 @@ export const Clipboard = {
 // Persist the auto-recompile debounce (read by editor.js' compileDelay()).
 export const CompileDelay = {
   mounted() {
-    const stored = localStorage.getItem("typster:compile_delay")
+    const stored = readEditorPreference("asler:compile_delay")
     if (stored !== null) this.el.value = stored
     this.el.addEventListener("change", () => {
-      localStorage.setItem("typster:compile_delay", this.el.value)
+      localStorage.setItem("asler:compile_delay", this.el.value)
     })
   }
 }

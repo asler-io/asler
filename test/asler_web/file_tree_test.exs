@@ -1,12 +1,12 @@
-defmodule TypsterWeb.FileTreeTest do
+defmodule AslerWeb.FileTreeTest do
   use ExUnit.Case, async: true
 
-  alias Typster.Assets.Asset
-  alias TypsterWeb.FileTree
+  alias Asler.Assets.Asset
+  alias AslerWeb.FileTree
 
   defp insert(filename, families \\ %{}, current_path \\ "main.typ") do
     asset = %Asset{filename: filename}
-    FileTree.asset_insert(asset, Typster.Assets.kind(asset), families, current_path)
+    FileTree.asset_insert(asset, Asler.Assets.kind(asset), families, current_path)
   end
 
   describe "insert_snippet/2" do

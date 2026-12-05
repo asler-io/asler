@@ -1,9 +1,9 @@
-defmodule TypsterWeb.ProjectLive.Show do
-  use TypsterWeb, :live_view
+defmodule AslerWeb.ProjectLive.Show do
+  use AslerWeb, :live_view
 
-  alias Typster.Projects
-  alias Typster.Files
-  alias Typster.Assets
+  alias Asler.Projects
+  alias Asler.Files
+  alias Asler.Assets
 
   @impl true
   def mount(%{"id" => id}, _session, socket) do

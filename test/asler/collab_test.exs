@@ -1,11 +1,11 @@
-defmodule Typster.CollabTest do
-  use Typster.DataCase, async: true
+defmodule Asler.CollabTest do
+  use Asler.DataCase, async: true
 
-  import Typster.AccountsFixtures, only: [user_scope_fixture: 0]
-  import Typster.ProjectsFixtures, only: [project_fixture: 1, file_fixture: 3]
+  import Asler.AccountsFixtures, only: [user_scope_fixture: 0]
+  import Asler.ProjectsFixtures, only: [project_fixture: 1, file_fixture: 3]
 
-  alias Typster.Collab
-  alias Typster.Collab.FilePersistence
+  alias Asler.Collab
+  alias Asler.Collab.FilePersistence
 
   # `Collab.get_or_start_doc/1` starts a `Yex.Sync.SharedDoc` whose `init` calls
   # `FilePersistence.bind/3` synchronously — that `Repo.get` deadlocks the single

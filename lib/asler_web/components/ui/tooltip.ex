@@ -1,6 +1,6 @@
-defmodule TypsterWeb.Components.UI.Tooltip do
+defmodule AslerWeb.Components.UI.Tooltip do
   @moduledoc """
-  Tooltip component aligned with Typster theme tokens.
+  Tooltip component aligned with Asler theme tokens.
   """
   use Phoenix.Component
 

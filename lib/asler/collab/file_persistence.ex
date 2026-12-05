@@ -1,4 +1,4 @@
-defmodule Typster.Collab.FilePersistence do
+defmodule Asler.Collab.FilePersistence do
   @moduledoc """
   Seeds a freshly-started `Yex.Sync.SharedDoc` with the file's saved content so
   the first editor to open it (and anyone who joins later) sees the document.
@@ -12,8 +12,8 @@ defmodule Typster.Collab.FilePersistence do
 
   @behaviour Yex.Sync.SharedDoc.PersistenceBehaviour
 
-  alias Typster.Projects.File
-  alias Typster.Repo
+  alias Asler.Projects.File
+  alias Asler.Repo
   alias Yex.{Doc, Text}
 
   @impl true

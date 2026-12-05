@@ -1,4 +1,4 @@
-defmodule Typster.Projects.Project do
+defmodule Asler.Projects.Project do
   @moduledoc "Schema for user-owned projects"
   use Ecto.Schema
   import Ecto.Changeset
@@ -16,9 +16,9 @@ defmodule Typster.Projects.Project do
 
   schema "projects" do
     field :name, :string
-    belongs_to :user, Typster.Accounts.User
-    has_many :files, Typster.Projects.File
-    has_many :assets, Typster.Assets.Asset
+    belongs_to :user, Asler.Accounts.User
+    has_many :files, Asler.Projects.File
+    has_many :assets, Asler.Assets.Asset
     timestamps(type: :utc_datetime)
   end
 

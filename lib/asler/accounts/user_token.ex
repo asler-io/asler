@@ -1,11 +1,11 @@
-defmodule Typster.Accounts.UserToken do
+defmodule Asler.Accounts.UserToken do
   @moduledoc """
   Database-backed tokens for sessions, magic links, and email change flows.
   """
 
   use Ecto.Schema
   import Ecto.Query
-  alias Typster.Accounts.UserToken
+  alias Asler.Accounts.UserToken
 
   @hash_algorithm :sha256
   @rand_size 32
@@ -23,7 +23,7 @@ defmodule Typster.Accounts.UserToken do
     field :context, :string
     field :sent_to, :string
     field :authenticated_at, :utc_datetime
-    belongs_to :user, Typster.Accounts.User
+    belongs_to :user, Asler.Accounts.User
 
     timestamps(type: :utc_datetime, updated_at: false)
   end

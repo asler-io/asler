@@ -1,15 +1,15 @@
-defmodule TypsterWeb.SharedProjectLiveTest do
-  use TypsterWeb.ConnCase, async: true
-  use Oban.Testing, repo: Typster.Repo
+defmodule AslerWeb.SharedProjectLiveTest do
+  use AslerWeb.ConnCase, async: true
+  use Oban.Testing, repo: Asler.Repo
 
   import Phoenix.LiveViewTest
-  import Typster.ProjectsFixtures
+  import Asler.ProjectsFixtures
 
-  alias Typster.Accounts.Scope
-  alias Typster.Sharing
+  alias Asler.Accounts.Scope
+  alias Asler.Sharing
 
   setup do
-    owner = Typster.AccountsFixtures.user_fixture()
+    owner = Asler.AccountsFixtures.user_fixture()
     scope = Scope.for_user(owner)
     project = project_fixture(owner)
     file_fixture(project, owner, %{path: "main.typ", content: "= Hi"})
@@ -181,7 +181,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       link: link
     } do
       {:ok, link} = Sharing.update_link(scope, link, %{allow_fork: true})
-      visitor = Typster.AccountsFixtures.user_fixture()
+      visitor = Asler.AccountsFixtures.user_fixture()
       conn = log_in_user(conn, visitor)
 
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")
@@ -222,7 +222,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       # An asset whose S3 object is missing makes the copy fail mid-way.
       asset_fixture(project, scope)
       {:ok, link} = Sharing.update_link(scope, link, %{allow_fork: true})
-      visitor = Typster.AccountsFixtures.user_fixture()
+      visitor = Asler.AccountsFixtures.user_fixture()
       conn = log_in_user(conn, visitor)
 
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")
@@ -234,10 +234,10 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       assert has_element?(view, "#shared-fork-failed")
       assert has_element?(view, "#shared-fork-submit:not([disabled])")
       refute has_element?(view, "#shared-fork-stages")
-      assert Typster.Projects.list_projects(Scope.for_user(visitor)) == []
+      assert Asler.Projects.list_projects(Scope.for_user(visitor)) == []
 
       # The safety net enqueued at the start removes any copied objects.
-      assert_enqueued(worker: Typster.Jobs.ForkCleanup)
+      assert_enqueued(worker: Asler.Jobs.ForkCleanup)
     end
 
     test "cancel while copying aborts the copy and closes the modal", %{
@@ -246,7 +246,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       link: link
     } do
       {:ok, link} = Sharing.update_link(scope, link, %{allow_fork: true})
-      visitor = Typster.AccountsFixtures.user_fixture()
+      visitor = Asler.AccountsFixtures.user_fixture()
       conn = log_in_user(conn, visitor)
 
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")
@@ -254,7 +254,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
 
       # Hold the sandboxed connection so the copy task cannot reach the DB
       # until Cancel has been pressed — makes the race deterministic.
-      Typster.Repo.transaction(fn ->
+      Asler.Repo.transaction(fn ->
         view |> form("#shared-fork-form", fork: %{name: "Never mind"}) |> render_submit()
         view |> element("#shared-fork-form button.cancel") |> render_click()
         refute has_element?(view, "#shared-fork-overlay")
@@ -262,7 +262,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
 
       render_async(view)
       refute has_element?(view, "#shared-fork-overlay")
-      assert Typster.Projects.list_projects(Scope.for_user(visitor)) == []
+      assert Asler.Projects.list_projects(Scope.for_user(visitor)) == []
     end
 
     test "a copy that commits after Cancel doesn't navigate, it says so", %{
@@ -271,13 +271,13 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       link: link
     } do
       {:ok, link} = Sharing.update_link(scope, link, %{allow_fork: true})
-      visitor = Typster.AccountsFixtures.user_fixture()
+      visitor = Asler.AccountsFixtures.user_fixture()
       conn = log_in_user(conn, visitor)
 
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")
       view |> element("#shared-fork-open") |> render_click()
 
-      Typster.Repo.transaction(fn ->
+      Asler.Repo.transaction(fn ->
         view |> form("#shared-fork-form", fork: %{name: "Too late"}) |> render_submit()
 
         # Cancel lands after the copy committed but before its result is
@@ -293,7 +293,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       render_async(view)
       assert has_element?(view, "#shared-notice", "Too late")
       refute has_element?(view, "#shared-fork-overlay")
-      assert [%{name: "Too late"}] = Typster.Projects.list_projects(Scope.for_user(visitor))
+      assert [%{name: "Too late"}] = Asler.Projects.list_projects(Scope.for_user(visitor))
     end
 
     test "the assets stage shows bytes in one unit and drives the bar", %{
@@ -302,12 +302,12 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       link: link
     } do
       {:ok, link} = Sharing.update_link(scope, link, %{allow_fork: true})
-      conn = log_in_user(conn, Typster.AccountsFixtures.user_fixture())
+      conn = log_in_user(conn, Asler.AccountsFixtures.user_fixture())
 
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")
       view |> element("#shared-fork-open") |> render_click()
 
-      Typster.Repo.transaction(fn ->
+      Asler.Repo.transaction(fn ->
         view |> form("#shared-fork-form", fork: %{name: "Bytes"}) |> render_submit()
         ref = fork_ref(view)
 
@@ -331,7 +331,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       link: link
     } do
       {:ok, link} = Sharing.update_link(scope, link, %{allow_fork: true})
-      conn = log_in_user(conn, Typster.AccountsFixtures.user_fixture())
+      conn = log_in_user(conn, Asler.AccountsFixtures.user_fixture())
 
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")
       view |> element("#shared-fork-open") |> render_click()
@@ -342,7 +342,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       assert has_element?(view, "#shared-fork-form .fk-meta")
 
       # Busy with a newer run: a foreign ref must not move its stages.
-      Typster.Repo.transaction(fn ->
+      Asler.Repo.transaction(fn ->
         view |> form("#shared-fork-form", fork: %{name: "Current"}) |> render_submit()
 
         send(view.pid, {:fork_progress, make_ref(), {:files}})
@@ -363,17 +363,17 @@ defmodule TypsterWeb.SharedProjectLiveTest do
     } do
       # A file whose parent lives in another project can't be re-linked in
       # the copy: copying it raises inside the task.
-      stranger = Typster.AccountsFixtures.user_fixture()
+      stranger = Asler.AccountsFixtures.user_fixture()
       stray = file_fixture(project_fixture(stranger), stranger)
 
-      Typster.Repo.insert!(%Typster.Projects.File{
+      Asler.Repo.insert!(%Asler.Projects.File{
         project_id: project.id,
         path: "orphan.typ",
         parent_id: stray.id
       })
 
       {:ok, link} = Sharing.update_link(scope, link, %{allow_fork: true})
-      visitor = Typster.AccountsFixtures.user_fixture()
+      visitor = Asler.AccountsFixtures.user_fixture()
       conn = log_in_user(conn, visitor)
 
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")
@@ -386,7 +386,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
 
       assert has_element?(view, "#shared-fork-failed")
       refute has_element?(view, "#shared-fork-stages")
-      assert Typster.Projects.list_projects(Scope.for_user(visitor)) == []
+      assert Asler.Projects.list_projects(Scope.for_user(visitor)) == []
     end
 
     test "an empty name shows the inline error and keeps the modal open", %{
@@ -395,7 +395,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       link: link
     } do
       {:ok, link} = Sharing.update_link(scope, link, %{allow_fork: true})
-      visitor = Typster.AccountsFixtures.user_fixture()
+      visitor = Asler.AccountsFixtures.user_fixture()
       conn = log_in_user(conn, visitor)
 
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")
@@ -417,7 +417,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       link: link
     } do
       {:ok, link} = Sharing.update_link(scope, link, %{allow_fork: true})
-      visitor = Typster.AccountsFixtures.user_fixture()
+      visitor = Asler.AccountsFixtures.user_fixture()
       conn = log_in_user(conn, visitor)
 
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")
@@ -430,7 +430,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       # Not the "couldn't copy, try again" slab: retrying would never help.
       assert has_element?(view, "#shared-fork-error")
       refute has_element?(view, "#shared-fork-failed")
-      assert Typster.Projects.list_projects(Scope.for_user(visitor)) == []
+      assert Asler.Projects.list_projects(Scope.for_user(visitor)) == []
     end
 
     test "a near-limit project name still prefills a copy name that fits", %{
@@ -440,10 +440,10 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       link: link
     } do
       {:ok, _} =
-        Typster.Projects.update_project(scope, project, %{name: String.duplicate("n", 250)})
+        Asler.Projects.update_project(scope, project, %{name: String.duplicate("n", 250)})
 
       {:ok, link} = Sharing.update_link(scope, link, %{allow_fork: true})
-      conn = log_in_user(conn, Typster.AccountsFixtures.user_fixture())
+      conn = log_in_user(conn, Asler.AccountsFixtures.user_fixture())
 
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")
       view |> element("#shared-fork-open") |> render_click()
@@ -465,7 +465,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       link: link
     } do
       {:ok, link} = Sharing.update_link(scope, link, %{allow_fork: true})
-      conn = log_in_user(conn, Typster.AccountsFixtures.user_fixture())
+      conn = log_in_user(conn, Asler.AccountsFixtures.user_fixture())
 
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")
       view |> element("#shared-fork-open") |> render_click()
@@ -517,7 +517,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       link: link
     } do
       {:ok, link} = Sharing.update_link(scope, link, %{allow_fork: true})
-      visitor = Typster.AccountsFixtures.user_fixture()
+      visitor = Asler.AccountsFixtures.user_fixture()
       conn = log_in_user(conn, visitor)
 
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token, fork: 1]}")
@@ -525,7 +525,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       # The form opens prefilled; nothing is copied until the visitor presses Copy.
       assert has_element?(view, "#shared-fork-form")
       assert has_element?(view, ~s|#shared-fork-form input[name="fork[name]"][value$="(copy)"]|)
-      assert Typster.Projects.list_projects(Scope.for_user(visitor)) == []
+      assert Asler.Projects.list_projects(Scope.for_user(visitor)) == []
 
       # fork=1 leaves the address bar, so a refresh won't reopen the modal.
       assert_patch(view, "/p/shared?#{URI.encode_query(%{"key" => link.token})}")
@@ -538,7 +538,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       link: link
     } do
       {:ok, link} = Sharing.update_link(scope, link, %{allow_fork: true})
-      conn = log_in_user(conn, Typster.AccountsFixtures.user_fixture())
+      conn = log_in_user(conn, Asler.AccountsFixtures.user_fixture())
 
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")
       view |> element("#shared-fork-open") |> render_click()
@@ -557,7 +557,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token, fork: 1]}")
       refute has_element?(view, "#shared-fork-overlay")
 
-      signed_in = log_in_user(conn, Typster.AccountsFixtures.user_fixture())
+      signed_in = log_in_user(conn, Asler.AccountsFixtures.user_fixture())
       {:ok, view, _html} = live(signed_in, ~p"/p/shared?#{[key: link.token, fork: 1]}")
       refute has_element?(view, "#shared-fork-overlay")
 
@@ -604,7 +604,7 @@ defmodule TypsterWeb.SharedProjectLiveTest do
       assert [%{"kind" => "font", "reference_path" => "assets/Brand.ttf", "url" => url}] =
                manifest
 
-      assert url == "/p/#{Typster.Sharing.slug(project)}/assets/#{font.id}?key=#{link.token}"
+      assert url == "/p/#{Asler.Sharing.slug(project)}/assets/#{font.id}?key=#{link.token}"
     end
   end
 end

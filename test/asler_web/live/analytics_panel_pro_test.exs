@@ -1,17 +1,17 @@
-defmodule TypsterWeb.AnalyticsPanelProTest do
+defmodule AslerWeb.AnalyticsPanelProTest do
   @moduledoc """
   Proves the Pro-only analytics panel — whose HEEx markup lives in the closed
-  `Typster.Pro.Analytics.Components` — actually renders in the host's share modal
+  `Asler.Pro.Analytics.Components` — actually renders in the host's share modal
   for an entitled owner. `:pro`-tagged: the component (and the entitlement that
   unlocks the panel) only exist in the Pro edition.
   """
-  use TypsterWeb.ConnCase, async: true
+  use AslerWeb.ConnCase, async: true
 
   @moduletag :pro
 
   import Phoenix.LiveViewTest
-  import Typster.AccountsFixtures, only: [pro_user_fixture: 0]
-  import Typster.ProjectsFixtures, only: [project_fixture: 1, file_fixture: 3]
+  import Asler.AccountsFixtures, only: [pro_user_fixture: 0]
+  import Asler.ProjectsFixtures, only: [project_fixture: 1, file_fixture: 3]
 
   test "renders the Pro analytics panel (HEEx from the Pro repo) for a Pro owner", %{conn: conn} do
     owner = pro_user_fixture()

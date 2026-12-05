@@ -1,6 +1,6 @@
-defmodule TypsterWeb.Components.UI.Button do
+defmodule AslerWeb.Components.UI.Button do
   @moduledoc """
-  Button component aligned with Typster theme tokens.
+  Button component aligned with Asler theme tokens.
   """
   use Phoenix.Component
 

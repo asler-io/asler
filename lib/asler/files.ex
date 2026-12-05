@@ -1,13 +1,13 @@
-defmodule Typster.Files do
+defmodule Asler.Files do
   @moduledoc """
   The Files context.
   """
 
   import Ecto.Query, warn: false
-  alias Typster.Accounts.Scope
-  alias Typster.Projects.File
-  alias Typster.Repo
-  alias Typster.Sharing.Collaborator
+  alias Asler.Accounts.Scope
+  alias Asler.Projects.File
+  alias Asler.Repo
+  alias Asler.Sharing.Collaborator
 
   @editable_extensions ~w(.typ .bib .md .yaml .yml .tex .latex .sty .cls .csv .tsv)
   @asset_extensions ~w(.pdf .png .jpg .jpeg .svg .webp .ttf .otf .woff .woff2)
@@ -33,7 +33,7 @@ defmodule Typster.Files do
   end
 
   def create_file(%Scope{} = scope, project_id, attrs \\ %{}) do
-    _project = Typster.Projects.get_editable_project!(scope, project_id)
+    _project = Asler.Projects.get_editable_project!(scope, project_id)
 
     %File{project_id: project_id}
     |> File.changeset(attrs)
@@ -70,7 +70,7 @@ defmodule Typster.Files do
   end
 
   def get_file_tree(%Scope{} = scope, project_id) do
-    _project = Typster.Projects.get_editable_project!(scope, project_id)
+    _project = Asler.Projects.get_editable_project!(scope, project_id)
 
     from(f in File,
       where: f.project_id == ^project_id,

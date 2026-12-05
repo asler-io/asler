@@ -1,16 +1,16 @@
-defmodule TypsterWeb.ProjectLiveTest do
-  use TypsterWeb.ConnCase, async: true
+defmodule AslerWeb.ProjectLiveTest do
+  use AslerWeb.ConnCase, async: true
 
   import Phoenix.LiveViewTest
-  import Typster.ProjectsFixtures
+  import Asler.ProjectsFixtures
 
   test "projects routes redirect when unauthenticated", %{conn: conn} do
     assert {:error, {:redirect, %{to: "/users/log-in"}}} = live(conn, ~p"/projects")
   end
 
   test "project index only shows the current user's projects", %{conn: conn} do
-    user = conn.assigns[:user] || Typster.AccountsFixtures.user_fixture()
-    other_user = Typster.AccountsFixtures.user_fixture()
+    user = conn.assigns[:user] || Asler.AccountsFixtures.user_fixture()
+    other_user = Asler.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
 
     project_fixture(user, %{name: "Visible Project"})
@@ -24,7 +24,7 @@ defmodule TypsterWeb.ProjectLiveTest do
 
   test "each project row shows a leading emoji or the first letter on a palette color",
        %{conn: conn} do
-    user = Typster.AccountsFixtures.user_fixture()
+    user = Asler.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
     thesis = project_fixture(user, %{name: "  thesis"})
     russian = project_fixture(user, %{name: "тест терминов"})
@@ -67,7 +67,7 @@ defmodule TypsterWeb.ProjectLiveTest do
   test "an empty workspace offers project creation and shows sorting after the first project", %{
     conn: conn
   } do
-    user = Typster.AccountsFixtures.user_fixture()
+    user = Asler.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
 
     {:ok, view, _html} = live(conn, ~p"/projects")
@@ -85,7 +85,7 @@ defmodule TypsterWeb.ProjectLiveTest do
   test "recent projects remain available and an unmatched search explains the empty state", %{
     conn: conn
   } do
-    user = Typster.AccountsFixtures.user_fixture()
+    user = Asler.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
     project_fixture(user, %{name: "Visible Project"})
 
@@ -102,7 +102,7 @@ defmodule TypsterWeb.ProjectLiveTest do
   end
 
   test "new project dialog keeps an invalid name visible with its field error", %{conn: conn} do
-    user = Typster.AccountsFixtures.user_fixture()
+    user = Asler.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
 
     {:ok, view, _html} = live(conn, ~p"/projects")
@@ -117,8 +117,8 @@ defmodule TypsterWeb.ProjectLiveTest do
 
   describe "template library" do
     setup %{conn: conn} do
-      user = Typster.AccountsFixtures.user_fixture()
-      %{conn: log_in_user(conn, user), user: user, scope: Typster.Accounts.Scope.for_user(user)}
+      user = Asler.AccountsFixtures.user_fixture()
+      %{conn: log_in_user(conn, user), user: user, scope: Asler.Accounts.Scope.for_user(user)}
     end
 
     test "a dropped text source is saved and listed", %{conn: conn, scope: scope} do
@@ -133,7 +133,7 @@ defmodule TypsterWeb.ProjectLiveTest do
       render_upload(input, "ieee.typ")
 
       assert [%{name: "ieee.typ", content: "= IEEE paper"}] =
-               Typster.Templates.list_templates(scope)
+               Asler.Templates.list_templates(scope)
 
       assert has_element?(view, "#templates-panel .ts-tpl__row", "ieee.typ")
       assert render(view) =~ "Template saved."
@@ -149,24 +149,24 @@ defmodule TypsterWeb.ProjectLiveTest do
 
       render_upload(input, "logo.png")
 
-      assert Typster.Templates.list_templates(scope) == []
+      assert Asler.Templates.list_templates(scope) == []
       refute has_element?(view, "#templates-panel .ts-tpl__row")
       assert render(view) =~ "Only text sources"
     end
 
     test "a template can be removed from the list", %{conn: conn, scope: scope} do
-      {:ok, tpl} = Typster.Templates.create_template(scope, %{name: "cv.typ", content: "= CV"})
+      {:ok, tpl} = Asler.Templates.create_template(scope, %{name: "cv.typ", content: "= CV"})
       {:ok, view, _html} = live(conn, ~p"/projects")
 
       view |> element("#template-#{tpl.id} button[phx-click='delete_template']") |> render_click()
 
       refute has_element?(view, "#template-#{tpl.id}")
-      assert Typster.Templates.list_templates(scope) == []
+      assert Asler.Templates.list_templates(scope) == []
     end
 
     test "a new project can start from a template as main.typ", %{conn: conn, scope: scope} do
       {:ok, tpl} =
-        Typster.Templates.create_template(scope, %{name: "ieee.typ", content: "= From tpl"})
+        Asler.Templates.create_template(scope, %{name: "ieee.typ", content: "= From tpl"})
 
       {:ok, view, _html} = live(conn, ~p"/projects")
 
@@ -177,10 +177,10 @@ defmodule TypsterWeb.ProjectLiveTest do
       |> form("#new-project-form", %{name: "Seeded", template: tpl.id})
       |> render_submit()
 
-      project = Enum.find(Typster.Projects.list_projects(scope), &(&1.name == "Seeded"))
+      project = Enum.find(Asler.Projects.list_projects(scope), &(&1.name == "Seeded"))
 
       assert [%{path: "main.typ", content: "= From tpl"}] =
-               Typster.Files.get_file_tree(scope, project.id)
+               Asler.Files.get_file_tree(scope, project.id)
     end
 
     test "a blank choice creates an empty project and the picker hides without templates",
@@ -191,13 +191,13 @@ defmodule TypsterWeb.ProjectLiveTest do
 
       view |> form("#new-project-form", %{name: "Blank"}) |> render_submit()
 
-      project = Enum.find(Typster.Projects.list_projects(scope), &(&1.name == "Blank"))
-      assert Typster.Files.get_file_tree(scope, project.id) == []
+      project = Enum.find(Asler.Projects.list_projects(scope), &(&1.name == "Blank"))
+      assert Asler.Files.get_file_tree(scope, project.id) == []
     end
   end
 
   test "editor prefers main.typ as the selected file", %{conn: conn} do
-    user = Typster.AccountsFixtures.user_fixture()
+    user = Asler.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
     project = project_fixture(user)
     main_file = file_fixture(project, user, %{path: "main.typ", content: "= Main"})
@@ -209,7 +209,7 @@ defmodule TypsterWeb.ProjectLiveTest do
   end
 
   test "editor renders the format toolbar and opens the command palette", %{conn: conn} do
-    user = Typster.AccountsFixtures.user_fixture()
+    user = Asler.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
     project = project_fixture(user)
     file_fixture(project, user, %{path: "main.typ", content: "= Main"})
@@ -227,7 +227,7 @@ defmodule TypsterWeb.ProjectLiveTest do
   end
 
   test "show page lists uploaded assets", %{conn: conn} do
-    user = Typster.AccountsFixtures.user_fixture()
+    user = Asler.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
     project = project_fixture(user)
     _asset = asset_fixture(project, user, %{filename: "diagram.png"})
@@ -240,15 +240,15 @@ defmodule TypsterWeb.ProjectLiveTest do
 
   describe "projects shared with the current user" do
     setup %{conn: conn} do
-      owner = Typster.AccountsFixtures.user_fixture()
-      member = Typster.AccountsFixtures.user_fixture()
-      owner_scope = Typster.Accounts.Scope.for_user(owner)
+      owner = Asler.AccountsFixtures.user_fixture()
+      member = Asler.AccountsFixtures.user_fixture()
+      owner_scope = Asler.Accounts.Scope.for_user(owner)
       shared = project_fixture(owner, %{name: "Shared With Me"})
       mine = project_fixture(member, %{name: "My Own Project"})
       # Invite the member by email only — no accept-link click. Visiting their
       # project list should be enough to surface it.
       {:ok, _} =
-        Typster.Sharing.invite_collaborator(owner_scope, shared.id, member.email, :editor)
+        Asler.Sharing.invite_collaborator(owner_scope, shared.id, member.email, :editor)
 
       %{conn: log_in_user(conn, member), shared: shared, mine: mine}
     end

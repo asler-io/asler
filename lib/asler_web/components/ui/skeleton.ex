@@ -1,6 +1,6 @@
-defmodule TypsterWeb.Components.UI.Skeleton do
+defmodule AslerWeb.Components.UI.Skeleton do
   @moduledoc """
-  Skeleton component for loading states aligned with Typster theme tokens.
+  Skeleton component for loading states aligned with Asler theme tokens.
   """
   use Phoenix.Component
 

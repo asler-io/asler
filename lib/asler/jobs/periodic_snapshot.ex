@@ -1,13 +1,13 @@
-defmodule Typster.Jobs.PeriodicSnapshot do
+defmodule Asler.Jobs.PeriodicSnapshot do
   @moduledoc "Oban job that snapshots file contents into file revisions"
   use Oban.Worker, queue: :default, max_attempts: 3
   import Ecto.Query
-  alias Typster.Projects.FileRevision
-  alias Typster.Repo
+  alias Asler.Projects.FileRevision
+  alias Asler.Repo
 
   @impl Oban.Worker
   def perform(_job) do
-    files = Typster.Repo.all(Typster.Projects.File)
+    files = Asler.Repo.all(Asler.Projects.File)
 
     Enum.each(files, fn file ->
       latest_revision =

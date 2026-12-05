@@ -1,9 +1,9 @@
-defmodule TypsterWeb.Components.UI.Breadcrumb do
+defmodule AslerWeb.Components.UI.Breadcrumb do
   @moduledoc """
-  Breadcrumb component aligned with Typster theme tokens.
+  Breadcrumb component aligned with Asler theme tokens.
   """
   use Phoenix.Component
-  import TypsterWeb.CoreComponents, only: [icon: 1]
+  import AslerWeb.CoreComponents, only: [icon: 1]
 
   @doc """
   Renders a breadcrumb navigation.

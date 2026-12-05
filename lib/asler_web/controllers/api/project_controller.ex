@@ -1,7 +1,7 @@
-defmodule TypsterWeb.Api.ProjectController do
-  use TypsterWeb, :controller
+defmodule AslerWeb.Api.ProjectController do
+  use AslerWeb, :controller
 
-  alias Typster.Projects
+  alias Asler.Projects
 
   def index(conn, _params) do
     projects = Projects.list_projects(conn.assigns.current_scope)

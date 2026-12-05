@@ -1,11 +1,11 @@
-defmodule TypsterWeb.EditorLiveTest do
-  use TypsterWeb.ConnCase, async: true
+defmodule AslerWeb.EditorLiveTest do
+  use AslerWeb.ConnCase, async: true
 
   import Phoenix.LiveViewTest
-  import Typster.ProjectsFixtures
+  import Asler.ProjectsFixtures
 
   setup %{conn: conn} do
-    user = Typster.AccountsFixtures.user_fixture()
+    user = Asler.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
     project = project_fixture(user, %{name: "Quarterly Report"})
     %{conn: conn, user: user, project: project}
@@ -17,7 +17,7 @@ defmodule TypsterWeb.EditorLiveTest do
   end
 
   test "a stranger's project URL redirects to /projects instead of a 500", %{conn: conn} do
-    stranger_project = project_fixture(Typster.AccountsFixtures.user_fixture())
+    stranger_project = project_fixture(Asler.AccountsFixtures.user_fixture())
 
     # Same response for "no access" and "doesn't exist" — no existence leak.
     assert {:error, {:live_redirect, %{to: "/projects"}}} =
@@ -109,8 +109,8 @@ defmodule TypsterWeb.EditorLiveTest do
     assert html =~ "already exists"
     assert has_element?(view, "#new-file-draft")
     # No duplicate row was inserted.
-    scope = Typster.Accounts.Scope.for_user(user)
-    tree = Typster.Files.get_file_tree(scope, project.id)
+    scope = Asler.Accounts.Scope.for_user(user)
+    tree = Asler.Files.get_file_tree(scope, project.id)
     assert Enum.count(tree, &(&1.path == "main.typ")) == 1
   end
 
@@ -131,8 +131,8 @@ defmodule TypsterWeb.EditorLiveTest do
     assert has_element?(view, ".ts-side__head--sub", "Pinned")
     assert has_element?(view, ".ts-tree__pin-ind")
 
-    scope = Typster.Accounts.Scope.for_user(user)
-    assert Typster.Files.get_file!(scope, file.id).pinned
+    scope = Asler.Accounts.Scope.for_user(user)
+    assert Asler.Files.get_file!(scope, file.id).pinned
   end
 
   test "deleting a file removes it from the tree", %{conn: conn, user: user, project: project} do
@@ -226,8 +226,8 @@ defmodule TypsterWeb.EditorLiveTest do
       intro = file_fixture(project, user, %{path: "chapters/intro.typ", content: "= Intro v1"})
       view = open_editor(conn, project)
 
-      scope = Typster.Accounts.Scope.for_user(user)
-      {:ok, _} = Typster.Files.update_file_content(scope, intro, "= Intro v2")
+      scope = Asler.Accounts.Scope.for_user(user)
+      {:ok, _} = Asler.Files.update_file_content(scope, intro, "= Intro v2")
 
       render_hook(view, "open_path", %{"path" => "chapters/intro.typ"})
 
@@ -264,14 +264,14 @@ defmodule TypsterWeb.EditorLiveTest do
       ch1 = file_fixture(project, user, %{path: "ch1.typ", content: "Otters."})
       view = open_editor(conn, project)
 
-      scope = Typster.Accounts.Scope.for_user(user)
-      {:ok, _} = Typster.Files.update_file_content(scope, ch1, "Badgers.\n\nOtters.")
+      scope = Asler.Accounts.Scope.for_user(user)
+      {:ok, _} = Asler.Files.update_file_content(scope, ch1, "Badgers.\n\nOtters.")
 
       render_hook(view, "open_path", %{"path" => "ch1.typ", "seq" => 1})
       assert project_sources(view)["ch1.typ"] == "Badgers.\n\nOtters."
 
       # Selecting from the tree re-reads them too.
-      {:ok, _} = Typster.Files.update_file_content(scope, ch1, "Beavers.")
+      {:ok, _} = Asler.Files.update_file_content(scope, ch1, "Beavers.")
       view |> element("#select-file-#{ch1.id} .ts-tree__open") |> render_click()
 
       assert project_sources(view)["ch1.typ"] == "Beavers."
@@ -283,8 +283,8 @@ defmodule TypsterWeb.EditorLiveTest do
       intro = file_fixture(project, user, %{path: "chapters/intro.typ"})
       view = open_editor(conn, project)
 
-      scope = Typster.Accounts.Scope.for_user(user)
-      {:ok, _} = Typster.Files.delete_file(scope, intro)
+      scope = Asler.Accounts.Scope.for_user(user)
+      {:ok, _} = Asler.Files.delete_file(scope, intro)
 
       render_hook(view, "open_path", %{"path" => "chapters/intro.typ"})
 
@@ -354,9 +354,9 @@ defmodule TypsterWeb.EditorLiveTest do
       render_hook(view, "open_path", %{"path" => "notes.typ"})
       render_hook(view, "autosave", %{"file_id" => main.id, "content" => "= Main edited"})
 
-      scope = Typster.Accounts.Scope.for_user(user)
-      assert Typster.Files.get_file!(scope, main.id).content == "= Main edited"
-      assert Typster.Files.get_file!(scope, other.id).content == "= Notes"
+      scope = Asler.Accounts.Scope.for_user(user)
+      assert Asler.Files.get_file!(scope, main.id).content == "= Main edited"
+      assert Asler.Files.get_file!(scope, other.id).content == "= Notes"
       assert view |> element(".ts-tab.is-active .ts-tab__label") |> render() =~ "notes.typ"
     end
 
@@ -372,8 +372,8 @@ defmodule TypsterWeb.EditorLiveTest do
         assert has_element?(view, "#save-status.ts-savestat--error")
       end
 
-      scope = Typster.Accounts.Scope.for_user(user)
-      assert Typster.Files.get_file!(scope, main.id).content == "= Main"
+      scope = Asler.Accounts.Scope.for_user(user)
+      assert Asler.Files.get_file!(scope, main.id).content == "= Main"
     end
 
     test "a file of another project is rejected",
@@ -385,8 +385,8 @@ defmodule TypsterWeb.EditorLiveTest do
 
       render_hook(view, "autosave", %{"file_id" => foreign.id, "content" => "= Clobbered"})
 
-      scope = Typster.Accounts.Scope.for_user(user)
-      assert Typster.Files.get_file!(scope, foreign.id).content == "= Keep"
+      scope = Asler.Accounts.Scope.for_user(user)
+      assert Asler.Files.get_file!(scope, foreign.id).content == "= Keep"
     end
   end
 
@@ -708,10 +708,10 @@ defmodule TypsterWeb.EditorLiveTest do
 
     render_upload(input, "dropped.typ")
 
-    scope = Typster.Accounts.Scope.for_user(user)
+    scope = Asler.Accounts.Scope.for_user(user)
 
     created =
-      Enum.find(Typster.Files.get_file_tree(scope, project.id), &(&1.path == "dropped.typ"))
+      Enum.find(Asler.Files.get_file_tree(scope, project.id), &(&1.path == "dropped.typ"))
 
     assert created.content == "= Dropped in"
   end
@@ -771,7 +771,7 @@ defmodule TypsterWeb.EditorLiveTest do
   end
 
   defp file_tree(user, project) do
-    Typster.Files.get_file_tree(Typster.Accounts.Scope.for_user(user), project.id)
+    Asler.Files.get_file_tree(Asler.Accounts.Scope.for_user(user), project.id)
   end
 
   # The sources the client compiles from, by path, as rendered on the editor.
@@ -796,8 +796,8 @@ defmodule TypsterWeb.EditorLiveTest do
   end
 
   defp path_exists?(user, project, path) do
-    scope = Typster.Accounts.Scope.for_user(user)
-    Enum.any?(Typster.Files.get_file_tree(scope, project.id), &(&1.path == path))
+    scope = Asler.Accounts.Scope.for_user(user)
+    Enum.any?(Asler.Files.get_file_tree(scope, project.id), &(&1.path == path))
   end
 
   describe "share modal — Pro write-scope card" do
@@ -816,8 +816,8 @@ defmodule TypsterWeb.EditorLiveTest do
       assert has_element?(view, ".perm-card.tone-write .upgrade-banner")
 
       # …but the real link scope is unchanged (still a free scope, never :write).
-      scope = Typster.Accounts.Scope.for_user(user)
-      link = Typster.Sharing.get_or_create_link(scope, project.id)
+      scope = Asler.Accounts.Scope.for_user(user)
+      link = Asler.Sharing.get_or_create_link(scope, project.id)
       assert link.scope in [:read, :output, :full]
 
       # Choosing a real scope clears the preview.
@@ -828,15 +828,15 @@ defmodule TypsterWeb.EditorLiveTest do
 
   describe "collaborator access" do
     setup %{user: owner, project: project} do
-      owner_scope = Typster.Accounts.Scope.for_user(owner)
+      owner_scope = Asler.Accounts.Scope.for_user(owner)
 
       {:ok, invite} =
-        Typster.Sharing.invite_collaborator(owner_scope, project.id, "c@x.com", :editor)
+        Asler.Sharing.invite_collaborator(owner_scope, project.id, "c@x.com", :editor)
 
-      collaborator = Typster.AccountsFixtures.user_fixture(%{email: "c@x.com"})
+      collaborator = Asler.AccountsFixtures.user_fixture(%{email: "c@x.com"})
 
       {:ok, _} =
-        Typster.Sharing.accept_invite(Typster.Accounts.Scope.for_user(collaborator), invite.id)
+        Asler.Sharing.accept_invite(Asler.Accounts.Scope.for_user(collaborator), invite.id)
 
       collab_conn = log_in_user(build_conn(), collaborator)
       %{collab_conn: collab_conn}
@@ -868,15 +868,15 @@ defmodule TypsterWeb.EditorLiveTest do
     test "a non-owner's share mutation is a no-op server-side",
          %{collab_conn: conn, user: owner, project: project} do
       view = open_editor(conn, project)
-      owner_scope = Typster.Accounts.Scope.for_user(owner)
-      before = Typster.Sharing.list_collaborators(owner_scope, project.id)
+      owner_scope = Asler.Accounts.Scope.for_user(owner)
+      before = Asler.Sharing.list_collaborators(owner_scope, project.id)
 
       # A crafted event the disabled button can't send must no-op, not invite.
       render_hook(view, "share_invite", %{
         "invite" => %{"email" => "intruder@example.com", "role" => "editor"}
       })
 
-      assert Typster.Sharing.list_collaborators(owner_scope, project.id) == before
+      assert Asler.Sharing.list_collaborators(owner_scope, project.id) == before
     end
   end
 
@@ -1023,10 +1023,10 @@ defmodule TypsterWeb.EditorLiveTest do
 
       render_upload(input, "not-text.typ")
 
-      scope = Typster.Accounts.Scope.for_user(user)
+      scope = Asler.Accounts.Scope.for_user(user)
 
       refute Enum.any?(
-               Typster.Files.get_file_tree(scope, project.id),
+               Asler.Files.get_file_tree(scope, project.id),
                &(&1.path == "not-text.typ")
              )
 

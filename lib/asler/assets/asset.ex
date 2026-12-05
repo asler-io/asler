@@ -1,4 +1,4 @@
-defmodule Typster.Assets.Asset do
+defmodule Asler.Assets.Asset do
   @moduledoc "Schema for stored asset metadata and object references"
   use Ecto.Schema
   import Ecto.Changeset
@@ -13,7 +13,7 @@ defmodule Typster.Assets.Asset do
     field :content_type, :string
     field :size, :integer
     field :filename, :string
-    belongs_to :project, Typster.Projects.Project
+    belongs_to :project, Asler.Projects.Project
     field :inserted_at, :utc_datetime
   end
 

@@ -1,11 +1,11 @@
-defmodule TypsterWeb.ShareModalTest do
-  use TypsterWeb.ConnCase, async: true
+defmodule AslerWeb.ShareModalTest do
+  use AslerWeb.ConnCase, async: true
 
   import Phoenix.LiveViewTest
-  import Typster.ProjectsFixtures
+  import Asler.ProjectsFixtures
 
-  alias Typster.Accounts.Scope
-  alias Typster.Sharing
+  alias Asler.Accounts.Scope
+  alias Asler.Sharing
 
   # The logged-in user OWNS the project (project_fixture/2 derives the scope from
   # the user), so the owner-only Share button and all share_* handlers are wired.

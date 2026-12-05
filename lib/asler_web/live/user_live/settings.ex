@@ -1,9 +1,9 @@
-defmodule TypsterWeb.UserLive.Settings do
-  use TypsterWeb, :live_view
+defmodule AslerWeb.UserLive.Settings do
+  use AslerWeb, :live_view
 
-  on_mount {TypsterWeb.UserAuth, :require_sudo_mode}
+  on_mount {AslerWeb.UserAuth, :require_sudo_mode}
 
-  alias Typster.Accounts
+  alias Asler.Accounts
 
   @impl true
   def render(assigns) do
@@ -158,7 +158,7 @@ defmodule TypsterWeb.UserLive.Settings do
   }
 
   defp accent_swatches do
-    Enum.map(Typster.Accounts.User.accent_colors(), &{&1, Map.fetch!(@accent_hexes, &1)})
+    Enum.map(Asler.Accounts.User.accent_colors(), &{&1, Map.fetch!(@accent_hexes, &1)})
   end
 
   defp accent_label("indigo"), do: gettext("settings.appearance.accent.indigo")

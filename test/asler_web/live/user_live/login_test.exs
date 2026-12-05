@@ -1,8 +1,8 @@
-defmodule TypsterWeb.UserLive.LoginTest do
-  use TypsterWeb.ConnCase, async: true
+defmodule AslerWeb.UserLive.LoginTest do
+  use AslerWeb.ConnCase, async: true
 
   import Phoenix.LiveViewTest
-  import Typster.AccountsFixtures
+  import Asler.AccountsFixtures
 
   describe "login page" do
     test "renders login page", %{conn: conn} do
@@ -27,7 +27,7 @@ defmodule TypsterWeb.UserLive.LoginTest do
 
       assert html =~ "If that email is in our system"
 
-      assert Typster.Repo.get_by!(Typster.Accounts.UserToken, user_id: user.id).context ==
+      assert Asler.Repo.get_by!(Asler.Accounts.UserToken, user_id: user.id).context ==
                "login"
     end
 

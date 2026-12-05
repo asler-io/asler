@@ -1,13 +1,13 @@
-defmodule Typster.Templates do
+defmodule Asler.Templates do
   @moduledoc """
   The Templates context: a user's own reusable starting points for new files.
   """
 
   import Ecto.Query, warn: false
-  alias Typster.Accounts.Scope
-  alias Typster.Files
-  alias Typster.Repo
-  alias Typster.Templates.Template
+  alias Asler.Accounts.Scope
+  alias Asler.Files
+  alias Asler.Repo
+  alias Asler.Templates.Template
 
   @doc "List the current user's templates, newest first."
   def list_templates(%Scope{user: user}) do
@@ -29,7 +29,7 @@ defmodule Typster.Templates do
 
   @doc """
   Save an uploaded file as a template. Only text sources the editor can open
-  (see `Typster.Files.editable_file?/1`) with valid UTF-8 content qualify;
+  (see `Asler.Files.editable_file?/1`) with valid UTF-8 content qualify;
   anything else is `{:error, :unsupported}`.
   """
   def create_from_upload(%Scope{} = scope, name, content)

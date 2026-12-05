@@ -1,6 +1,6 @@
-defmodule TypsterWeb.Components.UI.Separator do
+defmodule AslerWeb.Components.UI.Separator do
   @moduledoc """
-  Separator component aligned with Typster theme tokens.
+  Separator component aligned with Asler theme tokens.
   """
   use Phoenix.Component
 

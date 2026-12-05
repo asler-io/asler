@@ -1,4 +1,4 @@
-defmodule Typster.Accounts.User do
+defmodule Asler.Accounts.User do
   @moduledoc """
   User account records used for authentication and project ownership.
   """
@@ -25,7 +25,7 @@ defmodule Typster.Accounts.User do
     # Billing plan for the open-core paywall. Set programmatically by billing
     # code via `plan_changeset/2` — never from user-submitted params.
     field :plan, Ecto.Enum, values: [:free, :pro], default: :free
-    has_many :projects, Typster.Projects.Project
+    has_many :projects, Asler.Projects.Project
 
     timestamps(type: :utc_datetime)
   end
@@ -58,7 +58,7 @@ defmodule Typster.Accounts.User do
 
     if Keyword.get(opts, :validate_unique, true) do
       changeset
-      |> unsafe_validate_unique(:email, Typster.Repo)
+      |> unsafe_validate_unique(:email, Asler.Repo)
       |> unique_constraint(:email)
       |> validate_email_changed()
     else
@@ -158,7 +158,7 @@ defmodule Typster.Accounts.User do
   If there is no user or the user doesn't have a password, we call
   `Bcrypt.no_user_verify/0` to avoid timing attacks.
   """
-  def valid_password?(%Typster.Accounts.User{hashed_password: hashed_password}, password)
+  def valid_password?(%Asler.Accounts.User{hashed_password: hashed_password}, password)
       when is_binary(hashed_password) and byte_size(password) > 0 do
     Bcrypt.verify_pass(password, hashed_password)
   end

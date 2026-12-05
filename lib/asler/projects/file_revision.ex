@@ -1,4 +1,4 @@
-defmodule Typster.Projects.FileRevision do
+defmodule Asler.Projects.FileRevision do
   @moduledoc "Schema for immutable snapshots of file content over time"
   use Ecto.Schema
   import Ecto.Changeset
@@ -9,7 +9,7 @@ defmodule Typster.Projects.FileRevision do
   schema "file_revisions" do
     field :content, :string
     field :sequence, :integer
-    belongs_to :file, Typster.Projects.File
+    belongs_to :file, Asler.Projects.File
     field :inserted_at, :utc_datetime
   end
 

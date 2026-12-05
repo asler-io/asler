@@ -1,9 +1,9 @@
-defmodule TypsterWeb.Components.UI.Dialog do
+defmodule AslerWeb.Components.UI.Dialog do
   @moduledoc """
-  Dialog (modal) component aligned with Typster theme tokens.
+  Dialog (modal) component aligned with Asler theme tokens.
   """
   use Phoenix.Component
-  import TypsterWeb.CoreComponents, only: [icon: 1]
+  import AslerWeb.CoreComponents, only: [icon: 1]
 
   @doc """
   Renders a dialog overlay and container.

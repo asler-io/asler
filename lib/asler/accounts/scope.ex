@@ -1,8 +1,8 @@
-defmodule Typster.Accounts.Scope do
+defmodule Asler.Accounts.Scope do
   @moduledoc """
   Defines the scope of the caller to be used throughout the app.
 
-  The `Typster.Accounts.Scope` allows public interfaces to receive
+  The `Asler.Accounts.Scope` allows public interfaces to receive
   information about the caller, such as if the call is initiated from an
   end-user, and if so, which user. Additionally, such a scope can carry fields
   such as "super user" or other privileges for use as authorization, or to
@@ -16,7 +16,7 @@ defmodule Typster.Accounts.Scope do
   growing application requirements.
   """
 
-  alias Typster.Accounts.User
+  alias Asler.Accounts.User
 
   @type t :: %__MODULE__{user: User.t() | nil, plan: :free | :pro}
 
@@ -26,7 +26,7 @@ defmodule Typster.Accounts.Scope do
   Creates a scope for the given user.
 
   The scope carries the user's nominal billing `plan` (`:free` | `:pro`) so
-  callers and `Typster.Features` can reason about entitlements without
+  callers and `Asler.Features` can reason about entitlements without
   re-loading the user. Returns nil if no user is given.
   """
   def for_user(%User{} = user) do

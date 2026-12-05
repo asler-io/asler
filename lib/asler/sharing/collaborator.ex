@@ -1,4 +1,4 @@
-defmodule Typster.Sharing.Collaborator do
+defmodule Asler.Sharing.Collaborator do
   @moduledoc """
   A collaborator invited to a project by email.
 
@@ -18,8 +18,8 @@ defmodule Typster.Sharing.Collaborator do
           status: :pending | :accepted,
           project_id: binary() | nil,
           user_id: binary() | nil,
-          project: Typster.Projects.Project.t() | Ecto.Association.NotLoaded.t() | nil,
-          user: Typster.Accounts.User.t() | Ecto.Association.NotLoaded.t() | nil,
+          project: Asler.Projects.Project.t() | Ecto.Association.NotLoaded.t() | nil,
+          user: Asler.Accounts.User.t() | Ecto.Association.NotLoaded.t() | nil,
           inserted_at: DateTime.t() | nil,
           updated_at: DateTime.t() | nil
         }
@@ -28,8 +28,8 @@ defmodule Typster.Sharing.Collaborator do
     field :email, :string
     field :role, Ecto.Enum, values: [:owner, :editor, :viewer], default: :viewer
     field :status, Ecto.Enum, values: [:pending, :accepted], default: :pending
-    belongs_to :project, Typster.Projects.Project
-    belongs_to :user, Typster.Accounts.User
+    belongs_to :project, Asler.Projects.Project
+    belongs_to :user, Asler.Accounts.User
     timestamps(type: :utc_datetime)
   end
 

@@ -1,10 +1,10 @@
-defmodule TypsterWeb.ErrorHTML do
+defmodule AslerWeb.ErrorHTML do
   @moduledoc """
   This module is invoked by your endpoint in case of errors on HTML requests.
 
   See config/config.exs.
   """
-  use TypsterWeb, :html
+  use AslerWeb, :html
 
   # Styled pages live in `error_html/` (currently `not_found.html.heex`). Error
   # responses don't go through the app layout, so each template is a standalone
@@ -15,7 +15,7 @@ defmodule TypsterWeb.ErrorHTML do
   # never fired — pull the locale straight from the session here, then delegate
   # to the gettext'd template so it renders in the visitor's language.
   def render("404.html", assigns) do
-    Gettext.put_locale(TypsterWeb.Gettext, locale(assigns))
+    Gettext.put_locale(AslerWeb.Gettext, locale(assigns))
     # `embed_templates` names the component after the file stem (`not_found/1`).
     not_found(assigns)
   end

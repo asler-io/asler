@@ -1,9 +1,9 @@
-defmodule TypsterWeb.Components.UI.Toast do
+defmodule AslerWeb.Components.UI.Toast do
   @moduledoc """
-  Toast notification component aligned with Typster theme tokens.
+  Toast notification component aligned with Asler theme tokens.
   """
   use Phoenix.Component
-  import TypsterWeb.CoreComponents, only: [icon: 1]
+  import AslerWeb.CoreComponents, only: [icon: 1]
 
   @doc """
   Renders a toast notification container with toasts.

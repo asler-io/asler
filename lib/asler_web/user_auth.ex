@@ -1,20 +1,21 @@
-defmodule TypsterWeb.UserAuth do
+defmodule AslerWeb.UserAuth do
   @moduledoc """
   Session and request authentication helpers for browser and JSON API routes.
   """
 
-  use TypsterWeb, :verified_routes
-  use Gettext, backend: TypsterWeb.Gettext
+  use AslerWeb, :verified_routes
+  use Gettext, backend: AslerWeb.Gettext
 
   import Plug.Conn
   import Phoenix.Controller
 
-  alias Typster.Accounts
-  alias Typster.Accounts.Scope
+  alias Asler.Accounts
+  alias Asler.Accounts.Scope
 
   # Make the remember me cookie valid for 14 days. This should match
   # the session validity setting in UserToken.
   @max_cookie_age_in_days 14
+  # Keep existing remember-me cookies across the project rename.
   @remember_me_cookie "_typster_web_user_remember_me"
   @remember_me_options [
     sign: true,
@@ -55,7 +56,7 @@ defmodule TypsterWeb.UserAuth do
     user_token && Accounts.delete_user_session_token(user_token)
 
     if live_socket_id = get_session(conn, :live_socket_id) do
-      TypsterWeb.Endpoint.broadcast(live_socket_id, "disconnect", %{})
+      AslerWeb.Endpoint.broadcast(live_socket_id, "disconnect", %{})
     end
 
     conn
@@ -208,7 +209,7 @@ defmodule TypsterWeb.UserAuth do
   """
   def disconnect_sessions(tokens) do
     Enum.each(tokens, fn %{token: token} ->
-      TypsterWeb.Endpoint.broadcast(user_session_topic(token), "disconnect", %{})
+      AslerWeb.Endpoint.broadcast(user_session_topic(token), "disconnect", %{})
     end)
   end
 
@@ -233,16 +234,16 @@ defmodule TypsterWeb.UserAuth do
   Use the `on_mount` lifecycle macro in LiveViews to mount or authenticate
   the `current_scope`:
 
-      defmodule TypsterWeb.PageLive do
-        use TypsterWeb, :live_view
+      defmodule AslerWeb.PageLive do
+        use AslerWeb, :live_view
 
-        on_mount {TypsterWeb.UserAuth, :mount_current_scope}
+        on_mount {AslerWeb.UserAuth, :mount_current_scope}
         ...
       end
 
   Or use the `live_session` of your router to invoke the on_mount callback:
 
-      live_session :authenticated, on_mount: [{TypsterWeb.UserAuth, :require_authenticated}] do
+      live_session :authenticated, on_mount: [{AslerWeb.UserAuth, :require_authenticated}] do
         live "/profile", ProfileLive, :index
       end
   """

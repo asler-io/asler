@@ -1,4 +1,4 @@
-defmodule TypsterWeb.InviteController do
+defmodule AslerWeb.InviteController do
   @moduledoc """
   Accepts a collaboration invite delivered by email at `/invites/:id`.
 
@@ -7,9 +7,9 @@ defmodule TypsterWeb.InviteController do
   as `:user_return_to`) and lands back here authenticated, where the invite is
   linked to their freshly created account.
   """
-  use TypsterWeb, :controller
+  use AslerWeb, :controller
 
-  alias Typster.Sharing
+  alias Asler.Sharing
 
   def show(conn, %{"id" => id}) do
     case Sharing.accept_invite(conn.assigns.current_scope, id) do

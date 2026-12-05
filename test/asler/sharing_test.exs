@@ -1,14 +1,14 @@
-defmodule Typster.SharingTest do
-  use Typster.DataCase, async: true
+defmodule Asler.SharingTest do
+  use Asler.DataCase, async: true
 
   import Swoosh.TestAssertions
-  import Typster.AccountsFixtures, only: [user_scope_fixture: 0, user_fixture: 1]
-  import Typster.ProjectsFixtures, only: [project_fixture: 1]
+  import Asler.AccountsFixtures, only: [user_scope_fixture: 0, user_fixture: 1]
+  import Asler.ProjectsFixtures, only: [project_fixture: 1]
 
-  alias Typster.Accounts.Scope
-  alias Typster.Sharing
-  alias Typster.Sharing.Collaborator
-  alias Typster.Sharing.ShareLink
+  alias Asler.Accounts.Scope
+  alias Asler.Sharing
+  alias Asler.Sharing.Collaborator
+  alias Asler.Sharing.ShareLink
 
   setup do
     scope = user_scope_fixture()
@@ -256,7 +256,7 @@ defmodule Typster.SharingTest do
       assert {:error, :forbidden} = Sharing.accept_invite(scope, invite.id)
 
       # The row is untouched: still pending, still unlinked.
-      reloaded = Typster.Repo.get(Collaborator, invite.id)
+      reloaded = Asler.Repo.get(Collaborator, invite.id)
       assert reloaded.status == :pending
       assert is_nil(reloaded.user_id)
     end
@@ -295,7 +295,7 @@ defmodule Typster.SharingTest do
 
       assert Sharing.link_invites_for_user(invitee) == 1
 
-      linked = Typster.Repo.get(Collaborator, invite.id)
+      linked = Asler.Repo.get(Collaborator, invite.id)
       assert linked.user_id == invitee.user.id
       assert linked.status == :accepted
     end
@@ -306,14 +306,14 @@ defmodule Typster.SharingTest do
 
       # Simulate the bug: the invite got bound to the wrong account (the owner).
       Collaborator
-      |> Typster.Repo.get(invite.id)
+      |> Asler.Repo.get(invite.id)
       |> Collaborator.accept_changeset(scope.user.id)
-      |> Typster.Repo.update!()
+      |> Asler.Repo.update!()
 
       invitee = scope_for_email("victim@example.com")
       assert Sharing.link_invites_for_user(invitee) == 1
 
-      healed = Typster.Repo.get(Collaborator, invite.id)
+      healed = Asler.Repo.get(Collaborator, invite.id)
       assert healed.user_id == invitee.user.id
     end
 

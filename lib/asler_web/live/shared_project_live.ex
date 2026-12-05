@@ -1,4 +1,4 @@
-defmodule TypsterWeb.SharedProjectLive do
+defmodule AslerWeb.SharedProjectLive do
   @moduledoc """
   Public, read-only view of a project shared via a link (`/p/:slug?key=…`) or
   embedded (`/embed/:token`). No authentication: the link token is the
@@ -10,12 +10,12 @@ defmodule TypsterWeb.SharedProjectLive do
     * `:read` / `:full` — the entry source (read-only) plus the live preview
     * `:output`         — the compiled preview only (source hidden)
   """
-  use TypsterWeb, :live_view
+  use AslerWeb, :live_view
 
-  alias Typster.Assets
-  alias Typster.Embed
-  alias Typster.Files
-  alias Typster.Sharing
+  alias Asler.Assets
+  alias Asler.Embed
+  alias Asler.Files
+  alias Asler.Sharing
 
   @impl true
   def mount(params, _session, socket) do
@@ -47,14 +47,14 @@ defmodule TypsterWeb.SharedProjectLive do
     # statically inside third-party iframes (no LiveView socket to push
     # events over), so it keeps its plain-anchor CTA instead.
     can_join? =
-      not embed? and Typster.Sharing.Collaboration.open_edit?(owner_scope, link)
+      not embed? and Asler.Sharing.Collaboration.open_edit?(owner_scope, link)
 
     can_fork? = not embed? and link.allow_fork
 
     # Count this open once per page load — on the dead render, which happens
     # exactly once for both the embed (socket-less) and the `/p` view (whose
     # connected mount we skip). No-op unless the Pro analytics code is present.
-    if not connected?(socket), do: Typster.Analytics.record(link.token)
+    if not connected?(socket), do: Asler.Analytics.record(link.token)
 
     {:ok,
      socket
@@ -120,7 +120,7 @@ defmodule TypsterWeb.SharedProjectLive do
     ~H"""
     <div
       class={["mk-body", "share-public", @embed? && "share-public--embed"]}
-      id={if(@embed?, do: "typster-embed")}
+      id={if(@embed?, do: "asler-embed")}
       data-theme={@embed_theme}
       data-theme-scope
     >
@@ -133,7 +133,7 @@ defmodule TypsterWeb.SharedProjectLive do
         data-pane={embed_layout?(assigns) && "auto"}
       >
         <div class="embed-bar">
-          <img class="t-glyph" src={~p"/images/typster-mark.svg"} alt="" aria-hidden="true" />
+          <img class="t-glyph" src={~p"/images/asler-mark.svg"} alt="" aria-hidden="true" />
           <span class="slug truncate" title={@project.name}>{@project.name}</span>
           <%= if file_picker?(assigns) do %>
             <button
@@ -592,7 +592,7 @@ defmodule TypsterWeb.SharedProjectLive do
 
         <div :if={!@unbranded? or @cta_mode != :none} class="embed-foot">
           <span :if={!@unbranded?} class="powered">
-            {gettext("share.public.powered_by")} <strong class="ts-serif">Typster</strong>
+            {gettext("share.public.powered_by")} <strong class="ts-serif">Asler</strong>
           </span>
           <span class="spacer"></span>
           <%!-- Plain anchors, not `navigate`: the embed renders without a
@@ -625,7 +625,7 @@ defmodule TypsterWeb.SharedProjectLive do
               >
                 {if(@cta_mode == :fork,
                   do: gettext("share.embed.cta_fork"),
-                  else: gettext("share.public.open_in_typster")
+                  else: gettext("share.public.open_in_asler")
                 )}
               </a>
           <% end %>
@@ -811,7 +811,7 @@ defmodule TypsterWeb.SharedProjectLive do
   # that the suffix would push it past the column limit.
   defp copy_name(name) do
     full = gettext("share.join.copy_of", name: name)
-    overflow = codepoint_count(full) - Typster.Projects.Project.name_max()
+    overflow = codepoint_count(full) - Asler.Projects.Project.name_max()
 
     if overflow > 0 do
       keep = codepoint_count(name) - overflow - 1

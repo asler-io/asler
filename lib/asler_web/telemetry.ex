@@ -1,4 +1,4 @@
-defmodule TypsterWeb.Telemetry do
+defmodule AslerWeb.Telemetry do
   use Supervisor
   import Telemetry.Metrics
 
@@ -53,23 +53,23 @@ defmodule TypsterWeb.Telemetry do
       ),
 
       # Database Metrics
-      summary("typster.repo.query.total_time",
+      summary("asler.repo.query.total_time",
         unit: {:native, :millisecond},
         description: "The sum of the other measurements"
       ),
-      summary("typster.repo.query.decode_time",
+      summary("asler.repo.query.decode_time",
         unit: {:native, :millisecond},
         description: "The time spent decoding the data received from the database"
       ),
-      summary("typster.repo.query.query_time",
+      summary("asler.repo.query.query_time",
         unit: {:native, :millisecond},
         description: "The time spent executing the query"
       ),
-      summary("typster.repo.query.queue_time",
+      summary("asler.repo.query.queue_time",
         unit: {:native, :millisecond},
         description: "The time spent waiting for a database connection"
       ),
-      summary("typster.repo.query.idle_time",
+      summary("asler.repo.query.idle_time",
         unit: {:native, :millisecond},
         description:
           "The time the connection spent waiting before being checked out for the query"
@@ -87,7 +87,7 @@ defmodule TypsterWeb.Telemetry do
     [
       # A module, function and arguments to be invoked periodically.
       # This function must call :telemetry.execute/3 and a metric must be added above.
-      # {TypsterWeb, :count_users, []}
+      # {AslerWeb, :count_users, []}
     ]
   end
 end

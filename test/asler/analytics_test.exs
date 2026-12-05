@@ -1,7 +1,7 @@
-defmodule Typster.AnalyticsTest do
-  use Typster.DataCase, async: false
+defmodule Asler.AnalyticsTest do
+  use Asler.DataCase, async: false
 
-  alias Typster.Analytics
+  alias Asler.Analytics
 
   defmodule ExplodingImpl do
     def record(_repo, _token, _opts), do: raise(RuntimeError, "table missing")
@@ -13,8 +13,8 @@ defmodule Typster.AnalyticsTest do
   # 500 because of a stats INSERT, and the owner's Share modal must still open.
   describe "best-effort dispatch" do
     setup do
-      Application.put_env(:typster, :analytics_impl, ExplodingImpl)
-      on_exit(fn -> Application.delete_env(:typster, :analytics_impl) end)
+      Application.put_env(:asler, :analytics_impl, ExplodingImpl)
+      on_exit(fn -> Application.delete_env(:asler, :analytics_impl) end)
       :ok
     end
 

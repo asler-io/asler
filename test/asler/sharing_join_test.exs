@@ -1,23 +1,23 @@
-defmodule Typster.SharingJoinTest do
+defmodule Asler.SharingJoinTest do
   # async: false — these tests inject the :collaboration_impl override, which
-  # is global application env (same trade-off as Typster.FeaturesTest).
-  use Typster.DataCase, async: false
+  # is global application env (same trade-off as Asler.FeaturesTest).
+  use Asler.DataCase, async: false
 
-  import Typster.AccountsFixtures, only: [user_scope_fixture: 0, user_fixture: 1]
-  import Typster.ProjectsFixtures
+  import Asler.AccountsFixtures, only: [user_scope_fixture: 0, user_fixture: 1]
+  import Asler.ProjectsFixtures
 
-  alias Typster.Accounts.Scope
-  alias Typster.Sharing
-  alias Typster.Sharing.Collaborator
+  alias Asler.Accounts.Scope
+  alias Asler.Sharing
+  alias Asler.Sharing.Collaborator
 
-  # Stand-in for the private Typster.Pro.Collaboration: grants whenever the
+  # Stand-in for the private Asler.Pro.Collaboration: grants whenever the
   # link's open_edit flag is on, ignoring the owner's plan.
   defmodule OpenDoor do
     def open_edit?(_owner, %{open_edit: open_edit}), do: open_edit
   end
 
   setup do
-    on_exit(fn -> Application.delete_env(:typster, :collaboration_impl) end)
+    on_exit(fn -> Application.delete_env(:asler, :collaboration_impl) end)
 
     owner = user_scope_fixture()
     project = project_fixture(owner)
@@ -59,7 +59,7 @@ defmodule Typster.SharingJoinTest do
       link: link
     } do
       {:ok, link} = Sharing.update_link(owner, link, %{open_edit: true})
-      Application.put_env(:typster, :collaboration_impl, OpenDoor)
+      Application.put_env(:asler, :collaboration_impl, OpenDoor)
       visitor = user_scope_fixture()
 
       assert {:ok, %Collaborator{} = collab} = Sharing.join_via_link(visitor, link.token)
@@ -77,7 +77,7 @@ defmodule Typster.SharingJoinTest do
       link: link
     } do
       {:ok, link} = Sharing.update_link(owner, link, %{open_edit: true})
-      Application.put_env(:typster, :collaboration_impl, OpenDoor)
+      Application.put_env(:asler, :collaboration_impl, OpenDoor)
 
       email = "invitee#{System.unique_integer([:positive])}@example.com"
       {:ok, invite} = Sharing.invite_collaborator(owner, project.id, email, :viewer)
@@ -92,14 +92,14 @@ defmodule Typster.SharingJoinTest do
 
     test "the owner short-circuits without a collaborator row", %{owner: owner, link: link} do
       {:ok, link} = Sharing.update_link(owner, link, %{open_edit: true})
-      Application.put_env(:typster, :collaboration_impl, OpenDoor)
+      Application.put_env(:asler, :collaboration_impl, OpenDoor)
 
       assert {:ok, :owner} = Sharing.join_via_link(owner, link.token)
       assert Sharing.list_collaborators(owner, link.project_id) == []
     end
 
     test "refuses while open_edit is off, even with a permissive impl", %{link: link} do
-      Application.put_env(:typster, :collaboration_impl, OpenDoor)
+      Application.put_env(:asler, :collaboration_impl, OpenDoor)
       visitor = user_scope_fixture()
 
       assert {:error, :forbidden} = Sharing.join_via_link(visitor, link.token)
@@ -107,7 +107,7 @@ defmodule Typster.SharingJoinTest do
 
     test "the community fallback denies even with open_edit on", %{owner: owner, link: link} do
       {:ok, link} = Sharing.update_link(owner, link, %{open_edit: true})
-      Application.put_env(:typster, :collaboration_impl, Typster.Sharing.Collaboration.Free)
+      Application.put_env(:asler, :collaboration_impl, Asler.Sharing.Collaboration.Free)
       visitor = user_scope_fixture()
 
       assert {:error, :forbidden} = Sharing.join_via_link(visitor, link.token)

@@ -1,4 +1,4 @@
-defmodule TypsterWeb.RestoreLocale do
+defmodule AslerWeb.RestoreLocale do
   @moduledoc """
   LiveView `on_mount` hook that restores the Gettext locale from the session.
 
@@ -14,8 +14,8 @@ defmodule TypsterWeb.RestoreLocale do
 
   def on_mount(:default, _params, session, socket) do
     locale = session["locale"]
-    supported = TypsterWeb.LocaleController.supported()
-    Gettext.put_locale(TypsterWeb.Gettext, if(locale in supported, do: locale, else: @default))
+    supported = AslerWeb.LocaleController.supported()
+    Gettext.put_locale(AslerWeb.Gettext, if(locale in supported, do: locale, else: @default))
     {:cont, socket}
   end
 end

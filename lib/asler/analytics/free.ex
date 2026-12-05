@@ -1,8 +1,8 @@
-defmodule Typster.Analytics.Free do
+defmodule Asler.Analytics.Free do
   @moduledoc """
   Open-core analytics: records nothing and reports zeros.
 
-  The community build dispatches here when `Typster.Pro.Analytics` is not
+  The community build dispatches here when `Asler.Pro.Analytics` is not
   compiled in. There is no analytics table and no query logic in open core — the
   real implementation is Pro-only — so recording is a no-op and every summary is
   empty.

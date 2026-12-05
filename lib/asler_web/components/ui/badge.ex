@@ -1,6 +1,6 @@
-defmodule TypsterWeb.Components.UI.Badge do
+defmodule AslerWeb.Components.UI.Badge do
   @moduledoc """
-  Badge component aligned with Typster theme tokens.
+  Badge component aligned with Asler theme tokens.
   """
   use Phoenix.Component
 

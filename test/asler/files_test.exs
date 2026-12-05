@@ -1,9 +1,9 @@
-defmodule Typster.FilesTest do
-  use Typster.DataCase, async: true
+defmodule Asler.FilesTest do
+  use Asler.DataCase, async: true
 
-  import Typster.ProjectsFixtures
+  import Asler.ProjectsFixtures
 
-  alias Typster.Files
+  alias Asler.Files
 
   describe "file classification" do
     test "classifies editable file types" do
@@ -42,7 +42,7 @@ defmodule Typster.FilesTest do
     end
 
     test "accepts File structs and maps, ignoring assets" do
-      files = [%Typster.Projects.File{path: "main.tex"}, %{path: "logo.png"}]
+      files = [%Asler.Projects.File{path: "main.tex"}, %{path: "logo.png"}]
       assert Files.majority_source_extension(files) == ".tex"
     end
   end
@@ -114,8 +114,8 @@ defmodule Typster.FilesTest do
 
   describe "create_file/3 path uniqueness" do
     setup do
-      user = Typster.AccountsFixtures.user_fixture()
-      %{scope: Typster.Accounts.Scope.for_user(user), project: project_fixture(user)}
+      user = Asler.AccountsFixtures.user_fixture()
+      %{scope: Asler.Accounts.Scope.for_user(user), project: project_fixture(user)}
     end
 
     test "rejects a second file with the same path in the same project", %{
@@ -136,8 +136,8 @@ defmodule Typster.FilesTest do
 
   describe "create_file/3 path validation" do
     setup do
-      user = Typster.AccountsFixtures.user_fixture()
-      %{scope: Typster.Accounts.Scope.for_user(user), project: project_fixture(user)}
+      user = Asler.AccountsFixtures.user_fixture()
+      %{scope: Asler.Accounts.Scope.for_user(user), project: project_fixture(user)}
     end
 
     test "rejects traversal, absolute, backslash, and empty-segment paths", %{
@@ -174,8 +174,8 @@ defmodule Typster.FilesTest do
 
   describe "create_file/3 parent scoping" do
     setup do
-      user = Typster.AccountsFixtures.user_fixture()
-      %{scope: Typster.Accounts.Scope.for_user(user), project: project_fixture(user)}
+      user = Asler.AccountsFixtures.user_fixture()
+      %{scope: Asler.Accounts.Scope.for_user(user), project: project_fixture(user)}
     end
 
     test "accepts a parent from the same project", %{scope: scope, project: project} do
@@ -205,8 +205,8 @@ defmodule Typster.FilesTest do
       scope: scope,
       project: project
     } do
-      other_user = Typster.AccountsFixtures.user_fixture()
-      other_scope = Typster.Accounts.Scope.for_user(other_user)
+      other_user = Asler.AccountsFixtures.user_fixture()
+      other_scope = Asler.Accounts.Scope.for_user(other_user)
       other_project = project_fixture(other_user)
       {:ok, foreign} = Files.create_file(other_scope, other_project.id, %{path: "main.typ"})
 
@@ -219,8 +219,8 @@ defmodule Typster.FilesTest do
 
   describe "set_pinned/3" do
     setup do
-      user = Typster.AccountsFixtures.user_fixture()
-      %{scope: Typster.Accounts.Scope.for_user(user), project: project_fixture(user)}
+      user = Asler.AccountsFixtures.user_fixture()
+      %{scope: Asler.Accounts.Scope.for_user(user), project: project_fixture(user)}
     end
 
     test "toggles the pinned flag and persists it", %{scope: scope, project: project} do
@@ -238,16 +238,16 @@ defmodule Typster.FilesTest do
 
   describe "accepted collaborators can read and write files" do
     setup do
-      owner = Typster.AccountsFixtures.user_scope_fixture()
+      owner = Asler.AccountsFixtures.user_scope_fixture()
       project = project_fixture(owner)
 
       member =
-        Typster.Accounts.Scope.for_user(
-          Typster.AccountsFixtures.user_fixture(%{email: "g@example.com"})
+        Asler.Accounts.Scope.for_user(
+          Asler.AccountsFixtures.user_fixture(%{email: "g@example.com"})
         )
 
       {:ok, invite} =
-        Typster.Sharing.invite_collaborator(owner, project.id, "g@example.com", :editor)
+        Asler.Sharing.invite_collaborator(owner, project.id, "g@example.com", :editor)
 
       %{owner: owner, project: project, member: member, invite: invite}
     end
@@ -263,7 +263,7 @@ defmodule Typster.FilesTest do
     test "an accepted collaborator can create, read, and update files", ctx do
       %{owner: owner, project: project, member: member, invite: invite} = ctx
       {:ok, file} = Files.create_file(owner, project.id, %{path: "main.typ", content: "= Hi"})
-      {:ok, _} = Typster.Sharing.accept_invite(member, invite.id)
+      {:ok, _} = Asler.Sharing.accept_invite(member, invite.id)
 
       assert [_ | _] = Files.get_file_tree(member, project.id)
       assert Files.get_file!(member, file.id).id == file.id

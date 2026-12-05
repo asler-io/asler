@@ -1,18 +1,18 @@
-defmodule Typster.Sharing.Notifier do
+defmodule Asler.Sharing.Notifier do
   @moduledoc """
   Outbound email notifications for project sharing and collaboration invites.
   """
 
   import Swoosh.Email
 
-  alias Typster.Mailer
+  alias Asler.Mailer
 
   # Delivers the email using the application mailer.
   defp deliver(recipient, subject, body) do
     email =
       new()
       |> to(recipient)
-      |> from({"Typster", "contact@example.com"})
+      |> from({"Asler", "contact@example.com"})
       |> subject(subject)
       |> text_body(body)
 

@@ -1,6 +1,6 @@
-defmodule Typster do
+defmodule Asler do
   @moduledoc """
-  Typster keeps the contexts that define your domain
+  Asler keeps the contexts that define your domain
   and business logic.
 
   Contexts are also responsible for managing your data, regardless

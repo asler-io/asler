@@ -1,8 +1,8 @@
-defmodule Typster.Jobs.ForkCleanup do
+defmodule Asler.Jobs.ForkCleanup do
   @moduledoc """
   Safety net that deletes the S3 objects a fork copied before its
   transaction rolled back (cancelled, failed, or its process killed — e.g. a
-  closed tab). `Typster.Projects.fork_project/4` enqueues it before the copy
+  closed tab). `Asler.Projects.fork_project/4` enqueues it before the copy
   starts, with the exact object keys the copy may write.
 
   While the copy still holds the fork's advisory lock the job snoozes; once
@@ -11,9 +11,9 @@ defmodule Typster.Jobs.ForkCleanup do
   """
   use Oban.Worker, queue: :default, max_attempts: 3
 
-  alias Typster.Assets
-  alias Typster.Projects.Project
-  alias Typster.Repo
+  alias Asler.Assets
+  alias Asler.Projects.Project
+  alias Asler.Repo
 
   @snooze_seconds 60
 

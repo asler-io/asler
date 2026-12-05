@@ -1,8 +1,8 @@
-defmodule TypsterWeb.UserSessionController do
-  use TypsterWeb, :controller
+defmodule AslerWeb.UserSessionController do
+  use AslerWeb, :controller
 
-  alias Typster.Accounts
-  alias TypsterWeb.UserAuth
+  alias Asler.Accounts
+  alias AslerWeb.UserAuth
 
   def create(conn, %{"_action" => "confirmed"} = params) do
     create(conn, params, gettext("auth.flash.confirmed"))

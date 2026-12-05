@@ -1,9 +1,9 @@
-defmodule Typster.AssetsTest do
-  use Typster.DataCase, async: true
+defmodule Asler.AssetsTest do
+  use Asler.DataCase, async: true
 
-  import Typster.ProjectsFixtures
+  import Asler.ProjectsFixtures
 
-  alias Typster.Assets
+  alias Asler.Assets
 
   describe "kind/1 and font?/1" do
     test "classifies by extension, case-insensitively" do
@@ -24,7 +24,7 @@ defmodule Typster.AssetsTest do
 
   describe "preview_manifest/1" do
     setup do
-      owner = Typster.AccountsFixtures.user_fixture()
+      owner = Asler.AccountsFixtures.user_fixture()
       project = project_fixture(owner)
       %{owner: owner, project: project}
     end
@@ -68,7 +68,7 @@ defmodule Typster.AssetsTest do
 
   describe "list_project_fonts/1" do
     test "returns only the project's Typst-readable fonts, by name" do
-      owner = Typster.AccountsFixtures.user_fixture()
+      owner = Asler.AccountsFixtures.user_fixture()
       project = project_fixture(owner)
       other = project_fixture(owner)
 

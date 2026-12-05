@@ -1,5 +1,5 @@
-defmodule TypsterWeb.PageControllerTest do
-  use TypsterWeb.ConnCase
+defmodule AslerWeb.PageControllerTest do
+  use AslerWeb.ConnCase
 
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")

@@ -1,4 +1,4 @@
-defmodule TypsterWeb.Presence do
+defmodule AslerWeb.Presence do
   @moduledoc """
   Tracks live collaborators inside the editor via `Phoenix.Presence`.
 
@@ -9,8 +9,8 @@ defmodule TypsterWeb.Presence do
   """
 
   use Phoenix.Presence,
-    otp_app: :typster,
-    pubsub_server: Typster.PubSub
+    otp_app: :asler,
+    pubsub_server: Asler.PubSub
 
   require Logger
 
@@ -45,7 +45,7 @@ defmodule TypsterWeb.Presence do
   rescue
     ArgumentError ->
       Logger.warning(
-        "TypsterWeb.Presence is not running — cannot track collaborator. " <>
+        "AslerWeb.Presence is not running — cannot track collaborator. " <>
           "Restart the server (a newly-added supervision child needs a fresh boot)."
       )
 
@@ -79,7 +79,7 @@ defmodule TypsterWeb.Presence do
   rescue
     ArgumentError ->
       Logger.warning(
-        "TypsterWeb.Presence is not running — collaborators unavailable. " <>
+        "AslerWeb.Presence is not running — collaborators unavailable. " <>
           "Restart the server (a newly-added supervision child needs a fresh boot)."
       )
 

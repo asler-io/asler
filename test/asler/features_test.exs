@@ -1,10 +1,10 @@
-defmodule Typster.FeaturesTest do
+defmodule Asler.FeaturesTest do
   use ExUnit.Case, async: false
 
-  alias Typster.Accounts.Scope
-  alias Typster.Features
+  alias Asler.Accounts.Scope
+  alias Asler.Features
 
-  # A stand-in for the private Typster.Pro.Features, injected via the
+  # A stand-in for the private Asler.Pro.Features, injected via the
   # :features_impl override so we can exercise dispatch without the submodule.
   defmodule FakePro do
     def can?(%Scope{plan: :pro}, _feature), do: true
@@ -12,7 +12,7 @@ defmodule Typster.FeaturesTest do
   end
 
   setup do
-    on_exit(fn -> Application.delete_env(:typster, :features_impl) end)
+    on_exit(fn -> Application.delete_env(:asler, :features_impl) end)
     :ok
   end
 
@@ -28,9 +28,9 @@ defmodule Typster.FeaturesTest do
 
   describe "can?/2 (open-core fallback)" do
     # Force the Free impl so these assert the community-build contract even when
-    # the Pro submodule (Typster.Pro.Features) happens to be compiled in locally.
+    # the Pro submodule (Asler.Pro.Features) happens to be compiled in locally.
     setup do
-      Application.put_env(:typster, :features_impl, Typster.Features.Free)
+      Application.put_env(:asler, :features_impl, Asler.Features.Free)
       :ok
     end
 
@@ -56,7 +56,7 @@ defmodule Typster.FeaturesTest do
 
   describe "can?/2 (dispatch to Pro)" do
     test "delegates to the injected Pro implementation" do
-      Application.put_env(:typster, :features_impl, FakePro)
+      Application.put_env(:asler, :features_impl, FakePro)
       assert Features.can?(%Scope{plan: :pro}, :share_advanced_link)
       refute Features.can?(%Scope{plan: :free}, :share_advanced_link)
     end

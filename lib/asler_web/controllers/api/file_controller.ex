@@ -1,7 +1,7 @@
-defmodule TypsterWeb.Api.FileController do
-  use TypsterWeb, :controller
+defmodule AslerWeb.Api.FileController do
+  use AslerWeb, :controller
 
-  alias Typster.Files
+  alias Asler.Files
 
   def index(conn, %{"project_id" => project_id}) do
     files = Files.get_file_tree(conn.assigns.current_scope, project_id)

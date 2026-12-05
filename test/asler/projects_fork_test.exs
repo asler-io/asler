@@ -1,15 +1,15 @@
-defmodule Typster.ProjectsForkTest do
-  use Typster.DataCase, async: true
-  use Oban.Testing, repo: Typster.Repo
+defmodule Asler.ProjectsForkTest do
+  use Asler.DataCase, async: true
+  use Oban.Testing, repo: Asler.Repo
 
-  import Typster.AccountsFixtures, only: [user_scope_fixture: 0]
-  import Typster.ProjectsFixtures
+  import Asler.AccountsFixtures, only: [user_scope_fixture: 0]
+  import Asler.ProjectsFixtures
 
-  alias Typster.Assets
-  alias Typster.Files
-  alias Typster.Jobs.ForkCleanup
-  alias Typster.Projects
-  alias Typster.Sharing
+  alias Asler.Assets
+  alias Asler.Files
+  alias Asler.Jobs.ForkCleanup
+  alias Asler.Projects
+  alias Asler.Sharing
 
   setup do
     owner = user_scope_fixture()
@@ -211,7 +211,7 @@ defmodule Typster.ProjectsForkTest do
     end
   end
 
-  defp bucket, do: Application.get_env(:typster, :s3_bucket, "typster-assets")
+  defp bucket, do: Application.get_env(:asler, :s3_bucket, "asler-assets")
 
   # An asset backed by a real object in the (RustFS) bucket.
   defp s3_asset(project, owner, filename, size) do

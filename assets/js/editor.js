@@ -17,6 +17,7 @@ import {
   WidgetType
 } from "@codemirror/view"
 import { EditorState, Compartment, Prec } from "@codemirror/state"
+import { readEditorPreference } from "./editor_storage"
 import {
   StreamLanguage,
   foldGutter,
@@ -158,7 +159,7 @@ export const DEFAULT_COMPILE_DELAY = 700
 
 export function compileDelay() {
   try {
-    const raw = localStorage.getItem("typster:compile_delay")
+    const raw = readEditorPreference("asler:compile_delay")
     if (raw === null) return DEFAULT_COMPILE_DELAY
     const v = parseInt(raw, 10)
     return Number.isFinite(v) ? v : DEFAULT_COMPILE_DELAY
@@ -168,13 +169,13 @@ export function compileDelay() {
 }
 
 // Soft wrap: on by default, remembered per browser. Every editor on the page
-// follows the same setting; the toggle broadcasts `typster:wrap` so toolbar
+// follows the same setting; the toggle broadcasts `asler:wrap` so toolbar
 // buttons can mirror it.
-const WRAP_KEY = "typster:wrap"
+const WRAP_KEY = "asler:wrap"
 
 export function wrapEnabled() {
   try {
-    return localStorage.getItem(WRAP_KEY) !== "0"
+    return readEditorPreference(WRAP_KEY) !== "0"
   } catch (_e) {
     return true
   }
@@ -186,7 +187,7 @@ function storeWrap(on) {
   } catch (_e) {
     // Private mode: the toggle still works for this page.
   }
-  window.dispatchEvent(new CustomEvent("typster:wrap", { detail: { on } }))
+  window.dispatchEvent(new CustomEvent("asler:wrap", { detail: { on } }))
 }
 
 function getCurrentTheme() {
@@ -741,7 +742,7 @@ export function initEditor(container, initialContent, socket, fileId, options = 
     wrap = on
     editor.dispatch({ effects: wrapCompartment.reconfigure(wrapExtension()) })
   }
-  window.addEventListener("typster:wrap", onWrapChange)
+  window.addEventListener("asler:wrap", onWrapChange)
 
   const updateLanguage = (newLang) => {
     language = newLang || "plain"
@@ -804,7 +805,7 @@ export function initEditor(container, initialContent, socket, fileId, options = 
       if (compileTimer) clearTimeout(compileTimer)
       if (outlineTimer) clearTimeout(outlineTimer)
       if (collab) collab.destroy()
-      window.removeEventListener("typster:wrap", onWrapChange)
+      window.removeEventListener("asler:wrap", onWrapChange)
       editor.destroy()
     }
   }

@@ -1,4 +1,4 @@
-defmodule TypsterWeb.UserSocket do
+defmodule AslerWeb.UserSocket do
   @moduledoc """
   Socket for non-LiveView channels (currently the Yjs collaboration channel).
 
@@ -9,9 +9,9 @@ defmodule TypsterWeb.UserSocket do
   """
   use Phoenix.Socket
 
-  alias Typster.Accounts
+  alias Asler.Accounts
 
-  channel "doc:*", TypsterWeb.DocumentChannel
+  channel "doc:*", AslerWeb.DocumentChannel
 
   @impl true
   def connect(_params, socket, connect_info) do

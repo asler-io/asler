@@ -1,15 +1,15 @@
-defmodule Typster.Features do
+defmodule Asler.Features do
   @moduledoc """
-  Entitlements layer for Typster's open-core model.
+  Entitlements layer for Asler's open-core model.
 
   Gate every paid capability through `can?/2`. Never scatter
   `if scope.plan == :pro` checks across the codebase — route them through here
   so the free/Pro boundary lives in exactly one place.
 
-  At runtime this dispatches to the private `Typster.Pro.Features` when the Pro
-  submodule is compiled in, and otherwise to `Typster.Features.Free`, which
+  At runtime this dispatches to the private `Asler.Pro.Features` when the Pro
+  submodule is compiled in, and otherwise to `Asler.Features.Free`, which
   denies every Pro feature. The dispatch uses `Code.ensure_loaded?/1`, so the
-  open-core build contains **no compile-time reference** to `Typster.Pro.*` and
+  open-core build contains **no compile-time reference** to `Asler.Pro.*` and
   stays green under `mix compile --warning-as-errors`.
 
   The catalog is intentionally tiny — only genuinely paid capabilities. The
@@ -17,7 +17,7 @@ defmodule Typster.Features do
   free and are deliberately *not* listed here.
   """
 
-  alias Typster.Accounts.Scope
+  alias Asler.Accounts.Scope
 
   @typedoc "A gateable Pro capability."
   @type feature ::
@@ -48,7 +48,7 @@ defmodule Typster.Features do
 
   Open-core build: always false for every Pro feature (the feature literally
   cannot run without the Pro code). Pro build: delegates to
-  `Typster.Pro.Features`, which checks the scope's plan and any finer grant.
+  `Asler.Pro.Features`, which checks the scope's plan and any finer grant.
 
   Raises `FunctionClauseError` for an unknown feature — a deliberate strict
   boundary so typos fail loudly instead of silently granting/denying.
@@ -73,16 +73,17 @@ defmodule Typster.Features do
   @spec pro?(Scope.t() | nil) :: boolean()
   def pro?(scope), do: plan(scope) == :pro
 
-  # Runtime dispatch only — never a compile-time reference to Typster.Pro.*.
+  # Runtime dispatch only — never a compile-time reference to Asler.Pro.*.
   # An explicit `:features_impl` override lets tests inject a fake Pro impl
   # without the submodule being present.
   @doc false
   @spec impl() :: module()
   def impl do
     cond do
-      mod = Application.get_env(:typster, :features_impl) -> mod
+      mod = Application.get_env(:asler, :features_impl) -> mod
+      Code.ensure_loaded?(Asler.Pro.Features) -> Asler.Pro.Features
       Code.ensure_loaded?(Typster.Pro.Features) -> Typster.Pro.Features
-      true -> Typster.Features.Free
+      true -> Asler.Features.Free
     end
   end
 end

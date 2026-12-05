@@ -1,14 +1,14 @@
-defmodule Typster.Assets do
+defmodule Asler.Assets do
   @moduledoc """
   The Assets context.
   """
 
   import Ecto.Query, warn: false
-  alias Typster.Accounts.Scope
-  alias Typster.Assets.Asset
-  alias Typster.Jobs.ForkCleanup
-  alias Typster.Repo
-  alias Typster.Sharing.Collaborator
+  alias Asler.Accounts.Scope
+  alias Asler.Assets.Asset
+  alias Asler.Jobs.ForkCleanup
+  alias Asler.Repo
+  alias Asler.Sharing.Collaborator
 
   def get_asset!(%Scope{user: user}, id) do
     from(a in Asset,
@@ -31,7 +31,7 @@ defmodule Typster.Assets do
   end
 
   def upload_asset(%Scope{} = scope, project_id, object_key, attrs) do
-    _project = Typster.Projects.get_editable_project!(scope, project_id)
+    _project = Asler.Projects.get_editable_project!(scope, project_id)
 
     %Asset{project_id: project_id, inserted_at: DateTime.utc_now(:second)}
     |> Asset.changeset(
@@ -61,7 +61,7 @@ defmodule Typster.Assets do
 
   def get_asset_url(%Asset{} = asset) do
     config = ExAws.Config.new(:s3)
-    bucket = Application.get_env(:typster, :s3_bucket, "typster-assets")
+    bucket = Application.get_env(:asler, :s3_bucket, "asler-assets")
 
     ExAws.S3.presigned_url(
       config,
@@ -74,7 +74,7 @@ defmodule Typster.Assets do
 
   def delete_asset(%Scope{} = scope, %Asset{} = asset) do
     asset = get_asset!(scope, asset.id)
-    bucket = Application.get_env(:typster, :s3_bucket, "typster-assets")
+    bucket = Application.get_env(:asler, :s3_bucket, "asler-assets")
 
     ExAws.S3.delete_object(bucket, asset.object_key)
     |> ExAws.request()
@@ -83,7 +83,7 @@ defmodule Typster.Assets do
   end
 
   def list_assets(%Scope{} = scope, project_id) do
-    _project = Typster.Projects.get_editable_project!(scope, project_id)
+    _project = Asler.Projects.get_editable_project!(scope, project_id)
 
     from(a in Asset,
       where: a.project_id == ^project_id,
@@ -162,7 +162,7 @@ defmodule Typster.Assets do
   PDFs and SVGs, `csv`, `json` and `read` take data files) and Typst, not an
   extension list, decides what it can use. The caller supplies `asset_url`, a
   function from asset to URL, so each view points at its own same-origin route
-  (`TypsterWeb.AssetController`) — fetching from object storage directly would
+  (`AslerWeb.AssetController`) — fetching from object storage directly would
   hinge on the bucket's CORS setup. Without a builder, assets are listed but
   not fetchable.
   """
@@ -226,7 +226,7 @@ defmodule Typster.Assets do
   `on_progress` is called with `{:assets, copied_bytes, total_bytes}` after
   each object lands.
 
-  No scope: authorization is the caller's job (`Typster.Projects.fork_project/4`
+  No scope: authorization is the caller's job (`Asler.Projects.fork_project/4`
   runs this inside its transaction). Returns `:ok`, or `{:error, reason}` on
   the first failed S3 copy so the caller can roll the fork back.
   """
@@ -266,7 +266,7 @@ defmodule Typster.Assets do
   end
 
   @doc """
-  Enqueues the `Typster.Jobs.ForkCleanup` safety net for a fork of
+  Enqueues the `Asler.Jobs.ForkCleanup` safety net for a fork of
   `source_project_id` into `fork_id`, *before* the copy starts and outside
   its transaction (so a rollback, a crash or a killed caller can't undo it).
 
@@ -330,7 +330,7 @@ defmodule Typster.Assets do
     |> Repo.all()
   end
 
-  defp bucket, do: Application.get_env(:typster, :s3_bucket, "typster-assets")
+  defp bucket, do: Application.get_env(:asler, :s3_bucket, "asler-assets")
 
   def reference_path(%Asset{} = asset), do: "#{reference_dir()}/#{asset.filename}"
 
@@ -359,7 +359,7 @@ defmodule Typster.Assets do
   end
 
   defp put_object(object_key, body, content_type) do
-    bucket = Application.get_env(:typster, :s3_bucket, "typster-assets")
+    bucket = Application.get_env(:asler, :s3_bucket, "asler-assets")
 
     put = fn ->
       ExAws.S3.put_object(bucket, object_key, body, content_type: content_type)

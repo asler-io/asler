@@ -1,12 +1,12 @@
-defmodule Typster.Accounts do
+defmodule Asler.Accounts do
   @moduledoc """
   The Accounts context.
   """
 
   import Ecto.Query, warn: false
-  alias Typster.Repo
+  alias Asler.Repo
 
-  alias Typster.Accounts.{User, UserToken, UserNotifier}
+  alias Asler.Accounts.{User, UserToken, UserNotifier}
 
   ## Database getters
 
@@ -99,7 +99,7 @@ defmodule Typster.Accounts do
   @doc """
   Returns an `%Ecto.Changeset{}` for changing the user email.
 
-  See `Typster.Accounts.User.email_changeset/3` for a list of supported options.
+  See `Asler.Accounts.User.email_changeset/3` for a list of supported options.
 
   ## Examples
 
@@ -135,7 +135,7 @@ defmodule Typster.Accounts do
   @doc """
   Returns an `%Ecto.Changeset{}` for changing the user password.
 
-  See `Typster.Accounts.User.password_changeset/3` for a list of supported options.
+  See `Asler.Accounts.User.password_changeset/3` for a list of supported options.
 
   ## Examples
 

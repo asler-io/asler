@@ -1,14 +1,14 @@
-defmodule TypsterWeb.UserLive.Registration do
-  use TypsterWeb, :live_view
+defmodule AslerWeb.UserLive.Registration do
+  use AslerWeb, :live_view
 
-  alias Typster.Accounts
-  alias Typster.Accounts.User
+  alias Asler.Accounts
+  alias Asler.Accounts.User
 
   @impl true
   def render(assigns) do
     ~H"""
     <Layouts.auth flash={@flash} current_scope={@current_scope}>
-      <h1>{gettext("registration.title_prefix")} <em>Typster</em></h1>
+      <h1>{gettext("registration.title_prefix")} <em>Asler</em></h1>
 
       <.form
         for={@form}
@@ -47,7 +47,7 @@ defmodule TypsterWeb.UserLive.Registration do
   @impl true
   def mount(_params, _session, %{assigns: %{current_scope: %{user: user}}} = socket)
       when not is_nil(user) do
-    {:ok, redirect(socket, to: TypsterWeb.UserAuth.signed_in_path(socket))}
+    {:ok, redirect(socket, to: AslerWeb.UserAuth.signed_in_path(socket))}
   end
 
   def mount(_params, _session, socket) do

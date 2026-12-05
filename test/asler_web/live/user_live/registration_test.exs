@@ -1,8 +1,8 @@
-defmodule TypsterWeb.UserLive.RegistrationTest do
-  use TypsterWeb.ConnCase, async: true
+defmodule AslerWeb.UserLive.RegistrationTest do
+  use AslerWeb.ConnCase, async: true
 
   import Phoenix.LiveViewTest
-  import Typster.AccountsFixtures
+  import Asler.AccountsFixtures
 
   describe "Registration page" do
     test "renders registration page", %{conn: conn} do

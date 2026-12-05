@@ -1,13 +1,13 @@
-defmodule TypsterWeb.UserLive.Login do
-  use TypsterWeb, :live_view
+defmodule AslerWeb.UserLive.Login do
+  use AslerWeb, :live_view
 
-  alias Typster.Accounts
+  alias Asler.Accounts
 
   @impl true
   def render(assigns) do
     ~H"""
     <Layouts.auth flash={@flash} current_scope={@current_scope}>
-      <h1>{gettext("login.title_prefix")} <em>Typster</em></h1>
+      <h1>{gettext("login.title_prefix")} <em>Asler</em></h1>
       <p :if={@current_scope} class="auth-subtitle">{gettext("login.reauth")}</p>
 
       <.form
@@ -106,6 +106,6 @@ defmodule TypsterWeb.UserLive.Login do
   end
 
   defp local_mail_adapter? do
-    Application.get_env(:typster, Typster.Mailer)[:adapter] == Swoosh.Adapters.Local
+    Application.get_env(:asler, Asler.Mailer)[:adapter] == Swoosh.Adapters.Local
   end
 end

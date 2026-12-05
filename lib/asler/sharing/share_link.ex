@@ -1,4 +1,4 @@
-defmodule Typster.Sharing.ShareLink do
+defmodule Asler.Sharing.ShareLink do
   @moduledoc """
   A public share link for a project.
 
@@ -9,7 +9,7 @@ defmodule Typster.Sharing.ShareLink do
   `allow_fork` lets any signed-in visitor clone the project under their own
   account. `open_edit` auto-joins visitors as accepted `:editor` collaborators
   — a Pro capability, additionally gated by the **owner's** entitlement at
-  join time (see `Typster.Sharing.join_via_link/2`). Both default to off.
+  join time (see `Asler.Sharing.join_via_link/2`). Both default to off.
   """
   use Ecto.Schema
   import Ecto.Changeset
@@ -25,7 +25,7 @@ defmodule Typster.Sharing.ShareLink do
           allow_fork: boolean(),
           open_edit: boolean(),
           project_id: binary() | nil,
-          project: Typster.Projects.Project.t() | Ecto.Association.NotLoaded.t() | nil,
+          project: Asler.Projects.Project.t() | Ecto.Association.NotLoaded.t() | nil,
           inserted_at: DateTime.t() | nil,
           updated_at: DateTime.t() | nil
         }
@@ -36,7 +36,7 @@ defmodule Typster.Sharing.ShareLink do
     field :allow_download, :boolean, default: true
     field :allow_fork, :boolean, default: false
     field :open_edit, :boolean, default: false
-    belongs_to :project, Typster.Projects.Project
+    belongs_to :project, Asler.Projects.Project
     timestamps(type: :utc_datetime)
   end
 

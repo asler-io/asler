@@ -1,10 +1,10 @@
-defmodule TypsterWeb.InviteControllerTest do
-  use TypsterWeb.ConnCase, async: true
+defmodule AslerWeb.InviteControllerTest do
+  use AslerWeb.ConnCase, async: true
 
-  import Typster.AccountsFixtures, only: [user_scope_fixture: 0]
-  import Typster.ProjectsFixtures, only: [project_fixture: 1]
+  import Asler.AccountsFixtures, only: [user_scope_fixture: 0]
+  import Asler.ProjectsFixtures, only: [project_fixture: 1]
 
-  alias Typster.Sharing
+  alias Asler.Sharing
 
   defp invite(context) do
     owner = user_scope_fixture()
@@ -42,7 +42,7 @@ defmodule TypsterWeb.InviteControllerTest do
       assert redirected_to(conn) == ~p"/projects/#{project.id}/edit"
       assert Phoenix.Flash.get(conn.assigns.flash, :info) =~ "welcome"
 
-      accepted = Typster.Repo.get!(Typster.Sharing.Collaborator, collab.id)
+      accepted = Asler.Repo.get!(Asler.Sharing.Collaborator, collab.id)
       assert accepted.status == :accepted
       assert accepted.user_id == user.id
     end

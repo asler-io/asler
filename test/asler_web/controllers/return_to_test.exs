@@ -1,9 +1,9 @@
-defmodule TypsterWeb.ReturnToTest do
-  use TypsterWeb.ConnCase, async: true
+defmodule AslerWeb.ReturnToTest do
+  use AslerWeb.ConnCase, async: true
 
-  import Typster.AccountsFixtures
+  import Asler.AccountsFixtures
 
-  alias TypsterWeb.UserAuth
+  alias AslerWeb.UserAuth
 
   @share_path "/p/paper?key=abcd-efgh&fork=1"
 

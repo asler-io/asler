@@ -1676,7 +1676,7 @@ button.toggle-row { width: 100%; text-align: start; cursor: pointer; }
   color: var(--mk-fg4);
 }
 
-/* footer CTA — single "Open in Typster ↗" */
+/* footer CTA — single "Open in Asler ↗" */
 .share-public .embed-foot .powered {
   display: inline-flex;
   align-items: center;

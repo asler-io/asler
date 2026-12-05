@@ -1,4 +1,4 @@
-defmodule Typster.Application do
+defmodule Asler.Application do
   # See https://hexdocs.pm/elixir/Application.html
   # for more information on OTP Applications
   @moduledoc false
@@ -9,23 +9,23 @@ defmodule Typster.Application do
   def start(_type, _args) do
     children = [
       TwMerge.Cache,
-      TypsterWeb.Telemetry,
-      Typster.Repo,
-      {DNSCluster, query: Application.get_env(:typster, :dns_cluster_query) || :ignore},
-      {Phoenix.PubSub, name: Typster.PubSub},
-      TypsterWeb.Presence,
+      AslerWeb.Telemetry,
+      Asler.Repo,
+      {DNSCluster, query: Application.get_env(:asler, :dns_cluster_query) || :ignore},
+      {Phoenix.PubSub, name: Asler.PubSub},
+      AslerWeb.Presence,
       # Real-time collaborative editing: one Yjs SharedDoc process per open file,
       # registered by file id and supervised dynamically.
-      {Registry, keys: :unique, name: Typster.Collab.Registry},
-      {DynamicSupervisor, strategy: :one_for_one, name: Typster.Collab.DocSupervisor},
-      {Oban, Application.get_env(:typster, Oban)},
+      {Registry, keys: :unique, name: Asler.Collab.Registry},
+      {DynamicSupervisor, strategy: :one_for_one, name: Asler.Collab.DocSupervisor},
+      {Oban, Application.get_env(:asler, Oban)},
       # Start to serve requests, typically the last entry
-      TypsterWeb.Endpoint
+      AslerWeb.Endpoint
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
     # for other strategies and supported options
-    opts = [strategy: :one_for_one, name: Typster.Supervisor]
+    opts = [strategy: :one_for_one, name: Asler.Supervisor]
     Supervisor.start_link(children, opts)
   end
 
@@ -33,7 +33,7 @@ defmodule Typster.Application do
   # whenever the application is updated.
   @impl true
   def config_change(changed, _new, removed) do
-    TypsterWeb.Endpoint.config_change(changed, removed)
+    AslerWeb.Endpoint.config_change(changed, removed)
     :ok
   end
 end

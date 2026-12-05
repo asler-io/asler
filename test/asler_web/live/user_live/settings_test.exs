@@ -1,9 +1,9 @@
-defmodule TypsterWeb.UserLive.SettingsTest do
-  use TypsterWeb.ConnCase, async: true
+defmodule AslerWeb.UserLive.SettingsTest do
+  use AslerWeb.ConnCase, async: true
 
-  alias Typster.Accounts
+  alias Asler.Accounts
   import Phoenix.LiveViewTest
-  import Typster.AccountsFixtures
+  import Asler.AccountsFixtures
 
   describe "Settings page" do
     test "renders settings page", %{conn: conn} do

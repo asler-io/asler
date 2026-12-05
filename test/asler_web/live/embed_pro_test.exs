@@ -1,24 +1,24 @@
-defmodule TypsterWeb.EmbedProTest do
+defmodule AslerWeb.EmbedProTest do
   @moduledoc """
   Grant side of the embed Pro capabilities — the counterpart to
   `embed_policy_test.exs`. Tagged `:pro`, so it runs **only** when the closed
   `vendor/pro` submodule is compiled in (the CI Pro-edition leg opts in with
   `mix test --include pro`); the open-core suite excludes it.
 
-  With `Typster.Pro.Features` + `Typster.Pro.Embed` present, a `:pro`-plan owner
+  With `Asler.Pro.Features` + `Asler.Pro.Embed` present, a `:pro`-plan owner
   unlocks: the editable sandbox (`:share_embed_sandbox`), the unbranded footer
   (`:share_embed_unbranded`), and the per-embed smart CTA (`:share_embed_smart_cta`).
   """
-  use TypsterWeb.ConnCase, async: true
+  use AslerWeb.ConnCase, async: true
 
   @moduletag :pro
 
   import Phoenix.LiveViewTest
-  import Typster.AccountsFixtures, only: [pro_user_fixture: 0]
-  import Typster.ProjectsFixtures, only: [project_fixture: 1, file_fixture: 3]
+  import Asler.AccountsFixtures, only: [pro_user_fixture: 0]
+  import Asler.ProjectsFixtures, only: [project_fixture: 1, file_fixture: 3]
 
-  alias Typster.Accounts.Scope
-  alias Typster.Sharing
+  alias Asler.Accounts.Scope
+  alias Asler.Sharing
 
   setup %{conn: conn} do
     owner = pro_user_fixture()
@@ -74,16 +74,16 @@ defmodule TypsterWeb.EmbedProTest do
     refute has_element?(view, ".embed-foot__cta")
   end
 
-  describe "Pro embed policy (via Typster.Embed.impl/0)" do
+  describe "Pro embed policy (via Asler.Embed.impl/0)" do
     # Resolve the Pro module through the host's runtime dispatch rather than a
-    # literal `Typster.Pro.Embed` reference, so this file compiles warning-free
+    # literal `Asler.Pro.Embed` reference, so this file compiles warning-free
     # in the open-core build where that module doesn't exist (the test itself is
     # `:pro`-tagged, so it only *runs* when the Pro code is present).
     @pro %{plan: :pro}
 
     test "an entitled owner maps known CTA modes and falls back to :open" do
-      impl = Typster.Embed.impl()
-      assert impl == Typster.Pro.Embed
+      impl = Asler.Embed.impl()
+      assert impl in [Asler.Pro.Embed, Typster.Pro.Embed]
       assert impl.cta(@pro, %{"cta" => "signup"}) == %{mode: :signup}
       assert impl.cta(@pro, %{"cta" => "fork"}) == %{mode: :fork}
       assert impl.cta(@pro, %{"cta" => "none"}) == %{mode: :none}
@@ -93,7 +93,7 @@ defmodule TypsterWeb.EmbedProTest do
     end
 
     test "policy/2 owns editable + unbranded + cta, gated on the owner" do
-      impl = Typster.Embed.impl()
+      impl = Asler.Embed.impl()
 
       assert impl.policy(@pro, %{"editable" => "1", "unbranded" => "1", "cta" => "signup"}) ==
                %{editable: true, unbranded: true, cta: %{mode: :signup}}

@@ -1,4 +1,4 @@
-defmodule Typster.Collab do
+defmodule Asler.Collab do
   @moduledoc """
   Real-time collaborative editing backbone.
 
@@ -7,13 +7,13 @@ defmodule Typster.Collab do
   dynamically. `auto_exit: true` tears the process down when the last editor
   disconnects; it is re-seeded from the file's saved content on the next open.
 
-  The channel (`TypsterWeb.DocumentChannel`) speaks the Yjs sync protocol to
+  The channel (`AslerWeb.DocumentChannel`) speaks the Yjs sync protocol to
   this process; persistence of the document text back to the `files` table is
   handled by the editor's existing autosave (every synced keystroke saves).
   """
 
-  @registry Typster.Collab.Registry
-  @supervisor Typster.Collab.DocSupervisor
+  @registry Asler.Collab.Registry
+  @supervisor Asler.Collab.DocSupervisor
 
   @doc "Returns the running SharedDoc pid for `file_id`, or `nil`."
   def whereis(file_id) do
@@ -43,7 +43,7 @@ defmodule Typster.Collab do
          [
            [
              doc_name: file_id,
-             persistence: {Typster.Collab.FilePersistence, file_id},
+             persistence: {Asler.Collab.FilePersistence, file_id},
              auto_exit: true
            ],
            [name: {:via, Registry, {@registry, file_id}}]

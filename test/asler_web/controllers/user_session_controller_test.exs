@@ -1,8 +1,8 @@
-defmodule TypsterWeb.UserSessionControllerTest do
-  use TypsterWeb.ConnCase, async: true
+defmodule AslerWeb.UserSessionControllerTest do
+  use AslerWeb.ConnCase, async: true
 
-  import Typster.AccountsFixtures
-  alias Typster.Accounts
+  import Asler.AccountsFixtures
+  alias Asler.Accounts
 
   setup do
     %{unconfirmed_user: unconfirmed_user_fixture(), user: user_fixture()}

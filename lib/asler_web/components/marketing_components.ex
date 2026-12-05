@@ -1,4 +1,4 @@
-defmodule TypsterWeb.MarketingComponents do
+defmodule AslerWeb.MarketingComponents do
   @moduledoc """
   Shared function components for marketing pages.
   """

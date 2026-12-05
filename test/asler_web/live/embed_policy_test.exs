@@ -1,22 +1,22 @@
-defmodule TypsterWeb.EmbedPolicyTest do
+defmodule AslerWeb.EmbedPolicyTest do
   @moduledoc """
-  Edition-independent deny side of the embed Pro capabilities (`Typster.Embed`).
+  Edition-independent deny side of the embed Pro capabilities (`Asler.Embed`).
 
   A free or anonymous owner is denied every Pro embed capability in **both**
-  editions — the open-core `Typster.Features.Free` denies all of them, and the
-  Pro `Typster.Pro.Features` denies any non-`:pro` plan — so these assertions
+  editions — the open-core `Asler.Features.Free` denies all of them, and the
+  Pro `Asler.Pro.Features` denies any non-`:pro` plan — so these assertions
   hold whether or not `vendor/pro` is compiled in. The grant side (a `:pro`
   owner with the Pro code present) lives in `embed_pro_test.exs`, tagged `:pro`.
   """
-  use TypsterWeb.ConnCase, async: true
+  use AslerWeb.ConnCase, async: true
 
   import Phoenix.LiveViewTest
-  import Typster.AccountsFixtures, only: [user_fixture: 0]
-  import Typster.ProjectsFixtures, only: [project_fixture: 1, file_fixture: 3]
+  import Asler.AccountsFixtures, only: [user_fixture: 0]
+  import Asler.ProjectsFixtures, only: [project_fixture: 1, file_fixture: 3]
 
-  alias Typster.Accounts.Scope
-  alias Typster.Embed
-  alias Typster.Sharing
+  alias Asler.Accounts.Scope
+  alias Asler.Embed
+  alias Asler.Sharing
 
   describe "free owner embed (rendered)" do
     setup %{conn: conn} do
@@ -51,7 +51,7 @@ defmodule TypsterWeb.EmbedPolicyTest do
     end
   end
 
-  describe "Typster.Embed.policy/2 (pure)" do
+  describe "Asler.Embed.policy/2 (pure)" do
     test "an anonymous (nil) owner is denied every capability" do
       assert Embed.policy(nil, %{"editable" => "1", "cta" => "signup"}) ==
                %{editable: false, unbranded: false, cta: %{mode: :open}}

@@ -1,13 +1,13 @@
-defmodule TypsterWeb.Api.ProjectControllerTest do
-  use TypsterWeb.ConnCase, async: true
+defmodule AslerWeb.Api.ProjectControllerTest do
+  use AslerWeb.ConnCase, async: true
 
-  import Typster.AccountsFixtures
-  import Typster.ProjectsFixtures
+  import Asler.AccountsFixtures
+  import Asler.ProjectsFixtures
 
   test "GET /api/health returns app status", %{conn: conn} do
     conn = get(conn, ~p"/api/health")
 
-    assert %{"status" => "ok", "app" => "typster"} = json_response(conn, 200)
+    assert %{"status" => "ok", "app" => "asler"} = json_response(conn, 200)
   end
 
   test "GET /api/projects requires authentication", %{conn: conn} do
@@ -56,7 +56,7 @@ defmodule TypsterWeb.Api.ProjectControllerTest do
 
   defp bearer_token_for(user) do
     user
-    |> Typster.Accounts.generate_user_session_token()
+    |> Asler.Accounts.generate_user_session_token()
     |> Base.url_encode64(padding: false)
   end
 end

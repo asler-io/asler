@@ -17,7 +17,7 @@
       >
         <img
           class="ts-tb__proj-glyph"
-          src={~p"/images/typster-mark.svg"}
+          src={~p"/images/asler-mark.svg"}
           alt=""
           aria-hidden="true"
         />
@@ -153,12 +153,12 @@
           </button>
           <.link
             href={
-              ~p"/locale/#{if Gettext.get_locale(TypsterWeb.Gettext) == "ru", do: "en", else: "ru"}"
+              ~p"/locale/#{if Gettext.get_locale(AslerWeb.Gettext) == "ru", do: "en", else: "ru"}"
             }
             class="ts-tb__lang"
             aria-label={gettext("editor.topbar.language")}
           >
-            {if Gettext.get_locale(TypsterWeb.Gettext) == "ru", do: "RU", else: "EN"}
+            {if Gettext.get_locale(AslerWeb.Gettext) == "ru", do: "RU", else: "EN"}
           </.link>
         </div>
 
@@ -293,9 +293,9 @@
             <div :if={pinned_files(@file_tree) != []}>
               <div class="ts-side__head ts-side__head--sub">{gettext("editor.pinned")}</div>
               <ul class="ts-tree" id="pinned-tree" phx-hook="InsertDrag">
-                <TypsterWeb.FileTree.tree_rows
+                <AslerWeb.FileTree.tree_rows
                   nodes={
-                    TypsterWeb.FileTree.file_nodes(
+                    AslerWeb.FileTree.file_nodes(
                       pinned_files(@file_tree),
                       :flat,
                       @current_file && @current_file.path
@@ -319,7 +319,7 @@
                   title={gettext("editor.view.label")}
                 >
                   <.icon name="hero-arrows-right-left" class="size-3" />
-                  {TypsterWeb.FileTree.view_label(@file_view_mode)}
+                  {AslerWeb.FileTree.view_label(@file_view_mode)}
                 </button>
                 <button
                   id="create-folder-button"
@@ -455,9 +455,9 @@
                   </.form>
                 </li>
 
-                <TypsterWeb.FileTree.tree_rows
+                <AslerWeb.FileTree.tree_rows
                   nodes={
-                    TypsterWeb.FileTree.file_nodes(
+                    AslerWeb.FileTree.file_nodes(
                       @file_tree,
                       @file_view_mode,
                       @current_file && @current_file.path
@@ -488,7 +488,7 @@
                     <span class="ts-tree__ficon" aria-hidden="true">
                       <i data-lucide={if @assets_open, do: "folder-open", else: "folder"}></i>
                     </span>
-                    <span class="truncate flex-1">{Typster.Assets.reference_dir()}</span>
+                    <span class="truncate flex-1">{Asler.Assets.reference_dir()}</span>
                   </button>
                 </div>
                 <ul
@@ -497,9 +497,9 @@
                   id="asset-tree"
                   phx-hook="InsertDrag"
                 >
-                  <TypsterWeb.FileTree.tree_rows
+                  <AslerWeb.FileTree.tree_rows
                     nodes={
-                      TypsterWeb.FileTree.asset_nodes(
+                      AslerWeb.FileTree.asset_nodes(
                         @assets,
                         @file_view_mode,
                         @font_families,
@@ -585,7 +585,7 @@
             <div class="ts-source__tabs" id="editor-tabs" phx-hook="LucideIcons">
               <%= for file <- open_tabs(@file_tree, @open_file_ids) do %>
                 <% {folder, name} = split_path(file.path) %>
-                <% kind = TypsterWeb.FileTree.file_chip_kind(file.path) %>
+                <% kind = AslerWeb.FileTree.file_chip_kind(file.path) %>
                 <div class={[
                   "ts-tab",
                   @current_file && @current_file.id == file.id && "is-active"
@@ -607,7 +607,7 @@
                       <i data-lucide="pin" aria-hidden="true"></i>
                     </span>
                     <span class={["ts-filechip", "ts-filechip--#{kind}"]}>
-                      {TypsterWeb.FileTree.chip_glyph(kind)}
+                      {AslerWeb.FileTree.chip_glyph(kind)}
                     </span>
                     <span class="ts-tab__label">
                       <span :if={folder} class="ts-tab__folder">{folder}/</span>{name}
@@ -833,7 +833,7 @@
               class="ts-pvnav"
               phx-hook="PreviewNav"
               phx-update="ignore"
-              data-store-key="typster:preview_zoom"
+              data-store-key="asler:preview_zoom"
             >
               <div
                 class="ts-pvnav__pages"
@@ -1452,7 +1452,7 @@
             </div>
           </div>
 
-          <%!-- Pro-only block: markup lives in Typster.Pro.Analytics.Components
+          <%!-- Pro-only block: markup lives in Asler.Pro.Analytics.Components
                 (the closed repo); the host just passes data + translated labels. --%>
           <%= if @share_analytics do %>
             {pro_analytics_panel(%{summary: @share_analytics, labels: analytics_labels()})}

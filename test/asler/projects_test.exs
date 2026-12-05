@@ -1,12 +1,12 @@
-defmodule Typster.ProjectsTest do
-  use Typster.DataCase, async: true
+defmodule Asler.ProjectsTest do
+  use Asler.DataCase, async: true
 
-  import Typster.AccountsFixtures
-  import Typster.ProjectsFixtures
+  import Asler.AccountsFixtures
+  import Asler.ProjectsFixtures
 
-  alias Typster.Accounts.Scope
-  alias Typster.Projects
-  alias Typster.Sharing
+  alias Asler.Accounts.Scope
+  alias Asler.Projects
+  alias Asler.Sharing
 
   describe "project scoping" do
     test "create_project/2 assigns ownership to the current scope user" do

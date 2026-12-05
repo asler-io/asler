@@ -1,3 +1,5 @@
+import { readEditorPreference } from "./editor_storage"
+
 // Preview navigation shared by the editor and the share/embed views: zoom
 // (fit to the pane, or a real-size percentage), a "page n / m" counter, and
 // previous/next page jumps, plus PageUp/PageDown/Home/End paging while the
@@ -40,7 +42,7 @@ export function mountPreviewNav(root, scroller, opts = {}) {
   let mode = "auto"
   if (storeKey) {
     try {
-      const saved = localStorage.getItem(storeKey)
+      const saved = readEditorPreference(storeKey)
       if (saved === "fit") mode = "fit"
       else if (saved && Number.isFinite(+saved)) mode = +saved
     } catch (_e) {
@@ -189,7 +191,7 @@ export function mountPreviewNav(root, scroller, opts = {}) {
   root.addEventListener("click", onClick)
   scroller.addEventListener("keydown", onKey)
   scroller.addEventListener("scroll", onScroll, { passive: true })
-  window.addEventListener("typster:preview-rendered", onRendered)
+  window.addEventListener("asler:preview-rendered", onRendered)
   resize.observe(scroller)
   onRendered()
 
@@ -198,7 +200,7 @@ export function mountPreviewNav(root, scroller, opts = {}) {
       root.removeEventListener("click", onClick)
       scroller.removeEventListener("keydown", onKey)
       scroller.removeEventListener("scroll", onScroll)
-      window.removeEventListener("typster:preview-rendered", onRendered)
+      window.removeEventListener("asler:preview-rendered", onRendered)
       resize.disconnect()
       if (frame) cancelAnimationFrame(frame)
     }

@@ -1,10 +1,10 @@
-defmodule TypsterWeb.UserLive.ConfirmationTest do
-  use TypsterWeb.ConnCase, async: true
+defmodule AslerWeb.UserLive.ConfirmationTest do
+  use AslerWeb.ConnCase, async: true
 
   import Phoenix.LiveViewTest
-  import Typster.AccountsFixtures
+  import Asler.AccountsFixtures
 
-  alias Typster.Accounts
+  alias Asler.Accounts
 
   setup do
     %{unconfirmed_user: unconfirmed_user_fixture(), confirmed_user: user_fixture()}

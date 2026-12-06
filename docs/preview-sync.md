@@ -2,7 +2,7 @@
 
 Click a spot in the rendered preview to move the editor caret to its source
 line; rest the caret in the editor to scroll the preview to the matching text
-and flash it. Works across `#include`d files. Issue: typster-io/typster#149.
+and flash it. Works across `#include`d files. Issue: typster-io/asler#149.
 
 ## How it works
 

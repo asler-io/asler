@@ -1,9 +1,9 @@
 # Landing Page Style Guide
 
-Design language for the Typster marketing landing page (`/`). All tokens
+Design language for the Asler marketing landing page (`/`). All tokens
 live in `assets/css/app.css`; component markup is split between
-`lib/typster_web/components/layouts/marketing.html.heex` (shell + nav)
-and `lib/typster_web/controllers/page_html/home.html.heex` (sections).
+`lib/asler_web/components/layouts/marketing.html.heex` (shell + nav)
+and `lib/asler_web/controllers/page_html/home.html.heex` (sections).
 
 ## Theming
 
@@ -252,7 +252,7 @@ The footer groups the brand, resource links and copyright. Registration is avail
 ## Product UI (`.ts-*`)
 
 The authenticated app (editor, projects, settings) uses a `.ts-*` class system
-in `_typster_ui.css`, aliasing the `--mk-*` tokens (so dark mode + accent come
+in `_asler_ui.css`, aliasing the `--mk-*` tokens (so dark mode + accent come
 for free). It reuses the landing's floating `.mk-nav` and the Instrument Serif
 italic accent. Key shared primitives added with the product-UI redesign:
 
@@ -264,8 +264,8 @@ italic accent. Key shared primitives added with the product-UI redesign:
 | `.ts-window`      | Shared container for files, source and preview                 |
 | `.ts-formatbar`   | Formatting row for the open file: `__scroll` holds bold, italic, inline code, inline math, heading (cycles `=`→`==`→`===`→plain), bullet and numbered list, link and comment (lists and comments toggle on every selected line); `__end` pins Insert, soft wrap and Find so they stay reachable on phones. Shortcuts: ⌘/Ctrl B, I, E, /, Shift+8, Shift+7; Alt+Z wraps. It gets its own row below the tabs when the source pane is under 44rem |
 | `.ts-pop`         | Anchored popover menu (`popover` + `data-anchor-pop`, placed by `popover_anchor.js` through `--pop-left`/`--pop-top`; `data-align="end"` right-aligns). Items are `.ts-pop__item`; arrow keys move between them, `aria-current` marks the chosen one. Used by the format bar's Insert menu and the embed file picker |
-| `.ts-formatbar__toggle` | Soft-wrap toggle (`aria-pressed`, accent tint when on). Wrap is on by default and stored in `localStorage["typster:wrap"]`; read-only views always wrap |
-| `.ts-pvnav`       | Preview page jumps ("2 / 5", prev/next, PageUp/PageDown/Home/End on the focused preview) and zoom (`preview_nav.js`). 100% is the printed size; the default fits the pane up to 100%; the fit button fills the pane width. Zoom sets the paper's width, not a transform. Page controls show only for multi-page documents. Editor zoom is stored in `localStorage["typster:preview_zoom"]` |
+| `.ts-formatbar__toggle` | Soft-wrap toggle (`aria-pressed`, accent tint when on). Wrap is on by default and stored in `localStorage["asler:wrap"]`; read-only views always wrap |
+| `.ts-pvnav`       | Preview page jumps ("2 / 5", prev/next, PageUp/PageDown/Home/End on the focused preview) and zoom (`preview_nav.js`). 100% is the printed size; the default fits the pane up to 100%; the fit button fills the pane width. Zoom sets the paper's width, not a transform. Page controls show only for multi-page documents. Editor zoom is stored in `localStorage["asler:preview_zoom"]` |
 | `.ts-outline`     | Appears below the file tree when the file has headings. The heading under the cursor gets `.is-active` |
 | `.ts-tb__omni` | Opens the command palette for files, headings and editor actions. Ctrl/⌘P and Ctrl/⌘K also open it. |
 | `.ts-tree__item` | File tree row: a 1px bordered box, transparent at rest, grey on hover, accent fill and accent border for the open file. Rows inside a folder draw one 1px guide per level under the ancestors' chevrons (`--depth`, set by `FileTree`); folders carry a folder / folder-open icon |

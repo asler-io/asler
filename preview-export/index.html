@@ -17,7 +17,7 @@
   function apply(preference) {
     const explicit = preference === "light" || preference === "dark"
     root.dataset.themePreference = explicit ? preference : "system"
-    const forced = document.getElementById("typster-embed")?.dataset.theme
+    const forced = document.getElementById("asler-embed")?.dataset.theme
     const effective = explicit ? preference : (system.matches ? "dark" : "light")
     root.dataset.theme = forced === "light" || forced === "dark" ? forced : effective
     syncControls()
@@ -50,14 +50,14 @@
     if (control) window.setMkTheme(control.dataset.phxTheme)
   })
 })()
-</script><title>Typster — The Typst editor for writing that lands · Typster</title>
+</script><title>Asler — The Typst editor for writing that lands · Asler</title>
     <link rel="stylesheet" href="app.css">
     </head>
   <body class="mk-body">
     <header class="mk-nav">
-  <a href="#" class="mk-brand" aria-label="Typster">
+  <a href="#" class="mk-brand" aria-label="Asler">
     <div class="mk-brand-mark" aria-hidden="true">T</div>
-    <span>Typster</span>
+    <span>Asler</span>
   </a>
   <button type="button" class="mk-nav-menu" popovertarget="mk-mobile-links" aria-label="Navigation menu">
     <span class="hero-bars-3 size-5"></span>
@@ -98,7 +98,7 @@
   </div>
 </header>
     <section class="mk-hero">
-  <h1>Write Typst.<br><em>Typster</em> handles the rest.</h1>
+  <h1>Write Typst.<br><em>Asler</em> handles the rest.</h1>
   <p class="mk-hero-sub">
     Write in Typst, see the page beside your source, and export a PDF from your browser.
   </p>
@@ -165,7 +165,7 @@
         </div>
         <div class="mk-mock-ln"><span class="mk-mock-gn">9</span></div>
         <div class="mk-mock-ln">
-          <span class="mk-mock-gn">10</span><span>This quarter, </span><span class="mk-tok-em">*Typster*</span><span> launched</span>
+          <span class="mk-mock-gn">10</span><span>This quarter, </span><span class="mk-tok-em">*Asler*</span><span> launched</span>
         </div>
         <div class="mk-mock-ln">
           <span class="mk-mock-gn">11</span><span>its first public beta. We grew</span>
@@ -197,7 +197,7 @@
           <div class="mk-mock-pdf-date">April 30, 2026</div>
           <div class="mk-mock-pdf-h2">Summary</div>
           <p class="mk-mock-pdf-p">
-            This quarter, <b>Typster</b> launched its first public beta. We grew to <i>2,400 weekly users</i> and processed over 18k compile jobs.
+            This quarter, <b>Asler</b> launched its first public beta. We grew to <i>2,400 weekly users</i> and processed over 18k compile jobs.
           </p>
           <div class="mk-mock-pdf-h2">Highlights</div>
           <p class="mk-mock-pdf-p">
@@ -208,10 +208,10 @@
     </div>
   </div>
 </section>
-<section class="mk-proof" aria-label="Typster in numbers">
+<section class="mk-proof" aria-label="Asler in numbers">
   <div class="mk-container mk-proof-grid">
     <div class="mk-proof-item">
-      <strong>2<span>,400</span></strong><span>Typsters writing weekly</span>
+      <strong>2<span>,400</span></strong><span>users writing weekly in Asler</span>
     </div>
     <div class="mk-proof-item">
       <strong>18<span>k</span></strong><span>PDFs rendered this week</span>
@@ -240,7 +240,7 @@
 </article>
       <article class="mk-feature">
   <h3>Live three-pane layout</h3>
-  <p>Files · source · preview, all on screen. Resize once — Typster remembers next time you open the project.</p>
+  <p>Files · source · preview, all on screen. Resize once — Asler remembers next time you open the project.</p>
 </article>
       <article class="mk-feature">
   <h3>Cloud projects</h3>
@@ -252,7 +252,7 @@
 </article>
       <article class="mk-feature">
   <h3>Bring your fonts</h3>
-  <p>Upload TTF/OTF per project. Typster reads them on every compile — exactly as authored, no substitutions.</p>
+  <p>Upload TTF/OTF per project. Asler reads them on every compile — exactly as authored, no substitutions.</p>
 </article>
     </div>
     <details class="mk-command-guide">
@@ -546,7 +546,7 @@
 <section class="mk-section mk-writing">
   <div class="mk-container">
     <div class="mk-section-intro">
-      <h2 class="mk-section-h">Whatever you're writing, <em>Typster</em> fits.</h2>
+      <h2 class="mk-section-h">Whatever you're writing, <em>Asler</em> fits.</h2>
     </div>
     <div class="mk-writing-list">
       <article class="mk-writing-item">
@@ -563,7 +563,7 @@
 </article>
       <article class="mk-writing-item">
   <h3>Invoices &amp; contracts</h3>
-  <p>Branded documents from structured data. Typster keeps every invoice consistent — no design tool required.</p>
+  <p>Branded documents from structured data. Asler keeps every invoice consistent — no design tool required.</p>
 </article>
       <article class="mk-writing-item">
   <h3>Lecture notes</h3>
@@ -575,7 +575,7 @@
 <section id="roadmap" class="mk-section mk-section-tinted mk-roadmap">
   <div class="mk-container">
     <div class="mk-section-intro">
-      <h2 class="mk-section-h">Where <em>Typster</em> is heading.</h2>
+      <h2 class="mk-section-h">Where <em>Asler</em> is heading.</h2>
       <p class="mk-section-sub">Planned for upcoming releases.</p>
     </div>
     <div class="mk-roadmap-list">
@@ -598,7 +598,7 @@
         <p class="mk-roadmap-status">Later</p>
         <article class="mk-roadmap-item">
   <h3>Project from source</h3>
-  <p>Drop a markdown bundle, paper PDF, or notes folder. Typster scaffolds a Typst project — chapters, refs, layout — that you own end-to-end.</p>
+  <p>Drop a markdown bundle, paper PDF, or notes folder. Asler scaffolds a Typst project — chapters, refs, layout — that you own end-to-end.</p>
 </article>
         <article class="mk-roadmap-item">
   <h3>WYSIWYG mode</h3>
@@ -702,17 +702,17 @@
         <summary>
           Do I need to install anything? <span class="hero-plus mk-faq-icon"></span>
         </summary>
-        <p>Nope. Typster runs in your browser; the Typst compiler is bundled in our edge runtime. Open the tab and write.</p>
+        <p>Nope. Asler runs in your browser; the Typst compiler is bundled in our edge runtime. Open the tab and write.</p>
       </details>
       <details class="mk-faq-item">
         <summary>
           Why not just use Overleaf? <span class="hero-plus mk-faq-icon"></span>
         </summary>
-        <p>If LaTeX works for you, stay there. Typst has simpler syntax, compiles in milliseconds, and stays out of your way. Typster is the editor that lets it.</p>
+        <p>If LaTeX works for you, stay there. Typst has simpler syntax, compiles in milliseconds, and stays out of your way. Asler is the editor that lets it.</p>
       </details>
       <details class="mk-faq-item">
         <summary>
-          Will Typster work for my dissertation? <span class="hero-plus mk-faq-icon"></span>
+          Will Asler work for my dissertation? <span class="hero-plus mk-faq-icon"></span>
         </summary>
         <p>Yes. Multi-file projects, citations (<code>.bib</code>), custom fonts, byte-stable compiles, and your committee's template — all supported.</p>
       </details>
@@ -720,7 +720,7 @@
         <summary>
           Can I bring my own fonts? <span class="hero-plus mk-faq-icon"></span>
         </summary>
-        <p>Yes — upload TTF or OTF per project, or paste a Google Fonts URL and Typster will fetch them for you. Either way, your typefaces compile every time, no substitutions.</p>
+        <p>Yes — upload TTF or OTF per project, or paste a Google Fonts URL and Asler will fetch them for you. Either way, your typefaces compile every time, no substitutions.</p>
       </details>
       <details class="mk-faq-item">
         <summary>
@@ -742,7 +742,7 @@
     <div class="mk-foot-brand">
       <div class="mk-brand">
         <div class="mk-brand-mark">T</div>
-        <span>Typster</span>
+        <span>Asler</span>
       </div>
       <p>The Typst editor for writing that lands.<br>Made in the open. Public code.</p>
     </div>
@@ -753,11 +753,11 @@
           Docs
         </a>
         <a href="http://localhost:4000/projects#templates-panel">Templates</a>
-        <a href="https://github.com/typster-io/typster">Star on GitHub</a>
+        <a href="https://github.com/typster-io/asler">Star on GitHub</a>
       </div>
     </div>
   </div>
-  <div class="mk-foot-bottom"><span>© 2026 Typster. Source-available under the Typster NC-SA License.</span></div>
+  <div class="mk-foot-bottom"><span>© 2026 Asler. Source-available under the Asler NC-SA License.</span></div>
 </footer>
   <script>
 const platformHint =

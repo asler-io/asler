@@ -84,7 +84,7 @@ test("the landing keeps unique reference destinations after distillation", async
   await expect.poll(() => links.evaluateAll(items => items.map(link => link.getAttribute("href")))).toEqual([
     "https://typst.app/docs",
     "/projects#templates-panel",
-    "https://github.com/typster-io/typster",
+    "https://github.com/typster-io/asler",
   ])
 
   await expect(page.locator("#how-it-works")).toHaveCount(0)
@@ -129,13 +129,15 @@ for (const locale of ["en", "ru"]) {
 
 test("the paper koi mark is the brand icon and favicon", async ({ page }) => {
   await page.goto("/")
+  await expect(page).toHaveTitle(/^Asler.* · Asler$/)
+  await expect(page.locator(".mk-nav").getByRole("link", { name: "Asler" })).toBeVisible()
   const marks = page.locator(".mk-nav .mk-brand-mark, .mk-foot .mk-brand-mark")
   await expect(marks).toHaveCount(2)
   for (const mark of await marks.all()) {
-    await expect(mark).toHaveAttribute("src", /\/images\/typster-mark(-[0-9a-f]+)?\.svg/)
+    await expect(mark).toHaveAttribute("src", /\/images\/asler-mark(-[0-9a-f]+)?\.svg/)
     expect(await mark.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true)
   }
-  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute("href", /typster-mark/)
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute("href", /asler-mark/)
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("href", /apple-touch-icon/)
   expect((await page.request.get("/favicon.ico")).ok()).toBe(true)
 })

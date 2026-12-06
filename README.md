@@ -2,8 +2,8 @@
 
 # Asler
 
-[![CLA assistant](https://cla-assistant.io/readme/badge/typster-io/typster)](https://cla-assistant.io/typster-io/typster)
-[![CI](https://github.com/typster-io/typster/actions/workflows/ci.yml/badge.svg)](https://github.com/typster-io/typster/actions/workflows/ci.yml)
+[![CLA assistant](https://cla-assistant.io/readme/badge/typster-io/asler)](https://cla-assistant.io/typster-io/asler)
+[![CI](https://github.com/typster-io/asler/actions/workflows/ci.yml/badge.svg)](https://github.com/typster-io/asler/actions/workflows/ci.yml)
 [![Elixir](https://img.shields.io/badge/elixir-%3E%3D1.19-4B275F?logo=elixir)](https://elixir-lang.org)
 [![Erlang/OTP](https://img.shields.io/badge/erlang%2FOTP-%3E%3D28-A90533?logo=erlang)](https://www.erlang.org)
 [![Bun](https://img.shields.io/badge/bun-%3E%3D1.3-fbf0df?logo=bun)](https://bun.sh)

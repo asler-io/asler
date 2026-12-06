@@ -89,7 +89,7 @@ defmodule Asler.MixProject do
     ] ++ pro_deps()
   end
 
-  # Closed-source "Pro" modules live in the private `typster-pro` repo, mounted
+  # Closed-source "Pro" modules live in the private `asler-pro` repo, mounted
   # here as a git submodule at `vendor/pro/` and consumed as a path dependency —
   # but ONLY when present. A plain public clone (or CI without access) leaves
   # `vendor/pro/` empty, so the dependency is never declared and the open-core

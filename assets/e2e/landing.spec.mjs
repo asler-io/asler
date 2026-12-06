@@ -84,7 +84,7 @@ test("the landing keeps unique reference destinations after distillation", async
   await expect.poll(() => links.evaluateAll(items => items.map(link => link.getAttribute("href")))).toEqual([
     "https://typst.app/docs",
     "/projects#templates-panel",
-    "https://github.com/typster-io/typster",
+    "https://github.com/typster-io/asler",
   ])
 
   await expect(page.locator("#how-it-works")).toHaveCount(0)

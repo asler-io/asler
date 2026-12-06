@@ -104,7 +104,7 @@ jobs:
           --health-retries 5
 
     steps:
-      # The Pro edition needs the private `typster-pro` repo. Without a token
+      # The Pro edition needs the private `asler-pro` repo. Without a token
       # (forks, Dependabot) it can't be fetched, so that matrix leg no-ops with a
       # warning rather than failing — the community leg always runs.
       - name: Resolve Pro edition access
@@ -132,7 +132,7 @@ jobs:
         if: matrix.edition == 'pro' && steps.edition.outputs.run == 'true'
         uses: actions/checkout@v7
         with:
-          repository: typster-io/typster-pro
+          repository: typster-io/asler-pro
           ref: ${{ vars.PRO_REF || steps.pro-revision.outputs.sha }}
           token: ${{ secrets.PRO_REPO_TOKEN }}
           path: vendor/pro

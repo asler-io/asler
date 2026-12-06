@@ -17,11 +17,23 @@
 
 Typst is a modern LaTeX alternative — a markup-based language for producing beautiful, structured documents. Asler is the browser IDE around it: a polished three-pane editor (files · source · live preview) with cloud projects, auto-save, keyboard-first UX, and zero install. Write Typst, compile to PDF in ~200 ms, share a link.
 
-| Light | Dark |
-|---|---|
-| <img width="3248" height="2122" alt="image" src="https://github.com/user-attachments/assets/c230e505-ee44-4167-8b1a-15b9c7bc5e74" /> | <img width="3248" height="2122" alt="image" src="https://github.com/user-attachments/assets/53416a43-0e45-4cd2-b8de-87eff6d9965d" /> |
-| <img width="3248" height="2122" alt="image" src="https://github.com/user-attachments/assets/0f52cd1e-7509-4510-864a-c688e1fd65cb" /> | <img width="3248" height="2122" alt="image" src="https://github.com/user-attachments/assets/3cf14b0b-c549-409a-b5d1-b94cf986f97d" /> |
+## Screenshots
 
+**Editor** · [Full-size light](docs/screenshots/editor-light.webp) · [Full-size dark](docs/screenshots/editor-dark.webp)
+
+<img src="docs/screenshots/editor.webp" width="3248" height="2112" alt="Typst source beside the compiled coastal field notes in the Asler editor">
+
+**Projects** · [Full-size light](docs/screenshots/projects-light.webp) · [Full-size dark](docs/screenshots/projects-dark.webp)
+
+<img src="docs/screenshots/projects.webp" width="3248" height="2112" loading="lazy" alt="Asler dashboard listing four writing projects">
+
+**Homepage** · [Full-size light](docs/screenshots/home-light.webp) · [Full-size dark](docs/screenshots/home-dark.webp)
+
+<img src="docs/screenshots/home.webp" width="3248" height="2112" loading="lazy" alt="Asler homepage with a preview of the Typst editor">
+
+**Registration** · [Full-size light](docs/screenshots/registration-light.webp) · [Full-size dark](docs/screenshots/registration-dark.webp)
+
+<img src="docs/screenshots/registration.webp" width="3248" height="2112" loading="lazy" alt="Asler email registration form">
 
 ---
 

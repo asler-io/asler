@@ -26,6 +26,25 @@ function pages(scroller) {
   return out ? Array.from(out.querySelectorAll("g.typst-page")) : []
 }
 
+// typst.ts calls this from internal SVG links with a one-based page number
+// and a point in that page's coordinate system.
+export function handleTypstLocation(link, pageNumber, x, y) {
+  const scroller = link.closest("#preview-container")
+  if (!scroller) return
+  const page = pages(scroller)[pageNumber - 1]
+  const matrix = page?.getScreenCTM()
+  if (!matrix) return
+
+  const target = new DOMPoint(x, y).matrixTransform(matrix)
+  const pane = scroller.getBoundingClientRect()
+  const left = target.x - pane.left
+  scroller.scrollBy({
+    top: target.y - pane.top - scroller.clientHeight / 2,
+    left: left < 0 || left >= scroller.clientWidth ? left - scroller.clientWidth / 2 : 0,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+  })
+}
+
 // The page width in pt, read from the svg's viewBox (pages share a width in
 // practice; the widest page wins when they differ).
 function pageWidthPt(scroller) {

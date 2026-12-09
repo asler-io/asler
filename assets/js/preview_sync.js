@@ -4481,6 +4481,8 @@ function spotInLine(from, to, within) {
 export function installPreviewSync(container) {
   const onClick = (event) => {
     if (event.button !== 0 || event.defaultPrevented) return
+    // Keyboard link activation has no pointer position to map to source.
+    if (event.detail === 0 && event.target.closest?.("a")) return
     if (selectingText(container)) return
     const state = ensureAligned()
     if (!state) return
@@ -4504,6 +4506,8 @@ export function installPreviewSync(container) {
       })
     )
   }
-  container.addEventListener("click", onClick)
-  return () => container.removeEventListener("click", onClick)
+  // Resolve the clicked character before an internal Typst link scrolls the
+  // preview to its destination and cancels the anchor's default action.
+  container.addEventListener("click", onClick, true)
+  return () => container.removeEventListener("click", onClick, true)
 }

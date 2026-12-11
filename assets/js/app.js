@@ -29,7 +29,9 @@ import topbar from "../vendor/topbar"
 import * as Hooks from "./hooks"
 import { bootEmbed } from "./embed_boot"
 import { installPopoverAnchors } from "./popover_anchor"
+import { handleTypstLocation } from "./preview_nav"
 
+window.handleTypstLocation = handleTypstLocation
 installPopoverAnchors()
 
 // Tag the document with the OS family so shortcut hints can show ⌘ on Apple

@@ -1159,10 +1159,13 @@ test.describe('Preview ↔ source sync', () => {
     await expect.poll(() => pane.evaluate(flashGap, 'about herons'), { timeout: 5_000 }).toBeLessThan(16)
   })
 
-  test('a click on an outline entry lands on that character of its heading', async ({ page }) => {
+  test('a click on an outline entry scrolls to the heading and selects its source character', async ({ page }) => {
+    const errors = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await createProjectAndOpenEditor(page, 'E2E Sync Outline Entry')
     const cm = await createFile(page, 'main.typ')
-    await replaceBuffer(page, cm, '#outline()\n#pagebreak()\n\n= Alpha\n\nBody text about kestrels.\n\n= Bravo\n\nBody text about herons.\n')
+    await replaceBuffer(page, cm, '#outline()\n#pagebreak()\n\n= Alpha\n\nBody text about kestrels. #v(420pt)\n\n= Bravo\n\nBody text about herons.\n')
     const bravo = exactRuns(page, 'Bravo')
     await expect(bravo).toHaveCount(2, { timeout: 30_000 })
 
@@ -1172,6 +1175,19 @@ test.describe('Preview ↔ source sync', () => {
     await expect(cursor(page)).toHaveText(/Ln 8, Col 3\b/)
     await clickChar(page, bravo.nth(0), 2)
     await expect(cursor(page)).toHaveText(/Ln 8, Col 5\b/)
+
+    // Activate the renderer's link itself, including when using the keyboard.
+    await page.locator('#preview-nav [data-zoom="in"]').click()
+    const link = page.locator('#typst-svg-output .typst-page').first().locator('a').last()
+    await link.scrollIntoViewIfNeeded()
+    await expect(bravo.nth(1)).not.toBeInViewport()
+    await link.click()
+    await expect(bravo.nth(1)).toBeInViewport()
+    await link.scrollIntoViewIfNeeded()
+    await expect(bravo.nth(1)).not.toBeInViewport()
+    await link.press('Enter')
+    await expect(bravo.nth(1)).toBeInViewport()
+    expect(errors).toEqual([])
   })
 
   test('a footnote at the bottom of a full page jumps to its #footnote', async ({ page }) => {
